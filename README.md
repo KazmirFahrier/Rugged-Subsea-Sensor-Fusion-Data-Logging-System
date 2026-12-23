@@ -114,16 +114,16 @@ Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footpri
 
 Upload [`fab/subsea-logger-fabrication.zip`](fab/subsea-logger-fabrication.zip) to the fabricator and, for assembly, [`fab/subsea-logger-assembly.zip`](fab/subsea-logger-assembly.zip). [fab/README.md](fab/README.md) lists the options for the order form.
 
-The board needs a standard 4-layer process with 1 oz outer copper: 0.20 mm tracks, 0.15 mm gaps, 0.30 mm via holes in 0.50 mm pads or larger. The part outlines on the legend are 0.12 mm lines, finer than some fabricators print; the fabrication notes allow them to be widened. Eight vias under U1 and U5 are open on the top, see the fabrication notes.
+The board needs a standard 4-layer process with 1 oz outer copper: 0.20 mm tracks, 0.15 mm gaps, 0.30 mm via holes in 0.50 mm pads or larger. The part outlines on the legend are 0.12 mm lines, finer than some fabricators print; the fabrication notes allow them to be widened. The legend keeps 0.15 mm or more from every solder mask opening. KiCad does not compare the graphics of a footprint with its own pads, so this was measured on the Gerber files: the closest is 0.17 mm, at 0.008 mm per pixel. Eight vias under U1 and U5 are open on the top, see the fabrication notes.
 
 The checks were run with KiCad 10.0.6 on 2026-12-22, with the zones refilled.
 
 | Check | Result |
 |---|---|
 | ERC | 0 errors, 0 warnings |
-| DRC | 0 errors, 0 unconnected items, 4 warnings, explained below |
+| DRC | 0 errors, 0 unconnected items, 20 warnings, explained below |
 | Board against schematic | 0 differences |
-| Nets rebuilt from Gerber and drill files against the IPC-D-356 netlist | 706 test points on 100 nets, no net split, no two nets joined except GND and GNDA at the net tie |
+| Nets rebuilt from Gerber and drill files against the IPC-D-356 netlist | 707 test points on 100 nets, no net split, no two nets joined except GND and GNDA at the net tie |
 | Checks a fabricator runs on incoming data | No finding: no gap under 0.13 mm, no copper under 0.16 mm, no mask opening that exposes two nets |
 | Plot variants | The plot without aperture macros gives the same image, the X2 plot the same drawing commands, on all 11 layers |
 
@@ -132,8 +132,9 @@ The DRC warnings:
 | Warning | Part | Reason |
 |---|---|---|
 | `footprint_type_mismatch` | U1 | A surface-mount part whose exposed pad contains plated vias. KiCad expects the through-hole type |
-| `lib_footprint_mismatch` | F1 | The pads follow the land pattern of the Bourns datasheet and differ from the KiCad library |
+| `lib_footprint_mismatch` | F1 | The pads follow the land pattern of the Bourns datasheet, and the courtyard follows the pads. Both differ from the KiCad library |
 | `lib_footprint_mismatch` | D1 | The part is bidirectional, so the diode symbol and the cathode bar of the library footprint are removed |
+| `lib_footprint_mismatch` | TP1 to TP16 | The legend ring is 0.05 mm larger in radius than in the library, so that it keeps 0.19 mm from the pad |
 | `missing_courtyard` | NT1 | The net tie is copper only |
 
 ERC and DRC have no exclusions. No DRC check is switched off. ERC uses KiCad's default severities.
@@ -158,13 +159,28 @@ The pin numbers of the integrated circuits, transistors and diodes were compared
 | U5 | ST DS11451, figures 31 and 32 |
 | U6 | Package drawing 21-0041 |
 | D1 | Littelfuse SMAJ series |
+| D2, D3 | Diodes Incorporated BZT52C and 1N4148W datasheets, SOD-123 pads |
+| Q1 / Q2 / Q3, Q4 | Vishay Si2319CDS / Nexperia BSS84 / onsemi BSS138, SOT-23 |
+| J2 | Wurth Elektronik datasheet of 61300511121: pitch, hole, pin |
+
+For the thick-film resistors, the order codes and body sizes were compared with the Yageo RC and Panasonic ERJ-P datasheets. For the capacitors, value, voltage, dielectric, tolerance and case size of every order code were compared with the schematic.
 
 Not checked:
 
 - **No board has been built.** Every electrical figure here is calculated from datasheet values.
-- The case size of C1, C5, C6, FB1 and the thin-film resistors comes from distributor pages, not from a maker's drawing.
+- These case sizes were read on distributor pages only, not on a maker's drawing: C1, C5 to C7, C18, the nine 1 uF and the twenty-one 100 nF capacitors, FB1 and the thin-film resistors.
 - The loss of capacitance of C1 and C5 to C7 under DC voltage.
 - How far the cover of J3 opens. The Molex drawing gives no angle.
+
+## Revisions
+
+| Revision | Data issue | Published in | Changes |
+|---|---|---|---|
+| REV A | 1 | commits 3314710, cd915bd | First version. Never built |
+| REV A | 2 | commit 52bd31c | Larger pads at F1, J3 moved by 0.4 mm and F1 by 0.2 mm, terminals J1, J4 and J5 by 0.1 mm or less, five capacitor order codes, legend. The copper differs from issue 1 although the legend still reads REV A. Never built |
+| REV B | 3 | this version | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points |
+
+Order only REV B.
 
 ## Design decisions and assumptions
 
@@ -175,7 +191,7 @@ Not checked:
 - **Temperature channel, LED driver and measurement of battery, excitation and reference voltage** were added. The specification names temperature; the former README has no circuit for it.
 - **Reverse-polarity FET.** The zener D2 limits the gate voltage of Q1. Its tolerance starts at 13.8 V, so near a 16 V battery it can draw up to about 22 uA through R1.
 - **Board size** is an assumption, since the specification gives none. The width of 55 mm is what the two sensor terminals and the corner mounting holes need. The sensor terminals are at one short end, the battery terminal at the other.
-- **Supply of parts.** Lifecycle and stock were read from distributor pages on 2026-12-22. Q1 (Si2319CDS) and C37 are not recommended for new designs, and two distributors no longer sell L1, which Coilcraft still lists. Some other parts were on back order. Check before ordering.
+- **Supply of parts.** Lifecycle and stock were read from distributor pages on 2026-12-22. Q1 (Si2319CDS) and C37 are not recommended for new designs, and two distributors no longer sell L1, which Coilcraft still lists. Some other parts were on back order. C5 and C6 (CL31A226KAHNNNE) are in production, but Digi-Key had none and quoted 61 weeks; LCSC had stock. Check before ordering.
 - **Card access.** The cover of the card socket J3 swings upwards. The housing must leave space above it.
 - **Mounting holes** are not plated and have no copper within 3.3 mm of their centre on the outer layers, so that metal standoffs do not connect the circuit to the housing.
 - **Temperature range.** The microcontroller is the -40 to 85 C grade and the clock is specified from -45 to 85 C. The range of the memory card and of the battery is up to the user.

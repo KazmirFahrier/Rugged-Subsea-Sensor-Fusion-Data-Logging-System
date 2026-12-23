@@ -7,7 +7,7 @@
 	(title_block
 		(title "Subsea Sensor Logger")
 		(date "2026-12-22")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Block diagram")
 		(comment 2 "Rugged Subsea Sensor Fusion & Data Logging System")
 	)

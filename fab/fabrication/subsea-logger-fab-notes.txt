@@ -1,8 +1,8 @@
 SUBSEA-LOGGER FABRICATION NOTES
 ===============================
 
-Board        subsea-logger, revision A
-Data issue   2, 2026-12-22
+Board        subsea-logger, revision B
+Data issue   3, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -89,7 +89,7 @@ should be needed.
 
   Plated, file subsea-logger-PTH.drl:
 
-    0.30 mm      304   296 vias, 8 in the pad of U1
+    0.30 mm      305   297 vias, 8 in the pad of U1
     1.00 mm        5   pads of J2
     1.10 mm       14   pads of J4, J5
     1.20 mm        2   pads of J1

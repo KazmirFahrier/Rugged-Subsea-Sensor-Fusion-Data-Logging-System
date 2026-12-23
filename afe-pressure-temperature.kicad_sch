@@ -7,7 +7,7 @@
 	(title_block
 		(title "Subsea Sensor Logger")
 		(date "2026-12-22")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Analog front end: pressure, temperature, reference")
 		(comment 2 "Rugged Subsea Sensor Fusion & Data Logging System")
 	)
@@ -7617,7 +7617,7 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal, 6 positions, 2.54 mm pitch, MPT 0,5/ 6-2,54"
+		(property "Description" "Screw terminal, 6 positions, 2.54 mm pitch, type MPT 0,5/ 6-2,54"
 			(at 27.94 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7650,7 +7650,7 @@
 				)
 			)
 		)
-		(property "Rating" "MPT 0,5/ 6-2,54"
+		(property "Rating" "2.54 mm pitch, type MPT 0,5/ 6-2,54"
 			(at 27.94 55.88 0)
 			(hide yes)
 			(show_name no)

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Subsea Sensor Logger")
 		(date "2026-12-22")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Power: protection, converters, switched rails")
 		(comment 2 "Rugged Subsea Sensor Fusion & Data Logging System")
 	)
@@ -8059,7 +8059,7 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal, 2 positions, 3.5 mm pitch, PT 1,5/ 2-3,5-H"
+		(property "Description" "Screw terminal, 2 positions, 3.5 mm pitch, type PT 1,5/ 2-3,5-H"
 			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -8092,7 +8092,7 @@
 				)
 			)
 		)
-		(property "Rating" "PT 1,5/ 2-3,5-H"
+		(property "Rating" "3.5 mm pitch, type PT 1,5/ 2-3,5-H"
 			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9333,7 +9333,7 @@
 				)
 			)
 		)
-		(property "Description" "Switching diode, SOD-123, 75 V, 0.15 A"
+		(property "Description" "Switching diode, SOD-123, 100 V, 0.3 A"
 			(at 35.56 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9366,7 +9366,7 @@
 				)
 			)
 		)
-		(property "Rating" "75 V, 0.15 A"
+		(property "Rating" "100 V, 0.3 A"
 			(at 35.56 124.46 0)
 			(hide yes)
 			(show_name no)

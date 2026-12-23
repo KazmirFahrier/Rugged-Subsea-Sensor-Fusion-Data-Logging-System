@@ -1,6 +1,6 @@
 # Design notes
 
-Project `subsea-logger`, revision A, 2026-12-22. All figures are calculated from component values and datasheets. Nothing here has been measured on a board. "Typical" means the datasheet's typical value at 25 C unless stated.
+Project `subsea-logger`, revision B, 2026-12-22. All figures are calculated from component values and datasheets. Nothing here has been measured on a board. "Typical" means the datasheet's typical value at 25 C unless stated.
 
 ## 1. Requirements and evidence
 

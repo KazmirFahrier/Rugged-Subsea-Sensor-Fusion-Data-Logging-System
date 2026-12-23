@@ -1,6 +1,6 @@
 # subsea-logger fabrication and assembly data
 
-Data issue 2, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
+Data issue 3, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
 
 The board is ready to fabricate, not yet built or tested.
 
@@ -53,9 +53,9 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## How the data was checked
 
-**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 4 warnings (listed in the main README), 0 differences between board and schematic. A second refill leaves the board file unchanged.
+**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 20 warnings (listed in the main README), 0 differences between board and schematic. A second refill leaves the board file unchanged.
 
-**2. The Gerber files carry the netlist.** The nets were rebuilt from the four copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 706 test points on 100 nets.
+**2. The Gerber files carry the netlist.** The nets were rebuilt from the four copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 707 test points on 100 nets.
 
 - Split nets: none.
 - Joined nets: GND and GNDA, at NT1. No others. The schematic intends one joint, GND to GNDA at NT1.
@@ -100,5 +100,6 @@ The limits are those JLCPCB publishes for multilayer boards with 1 oz outer copp
 | Annular ring of component holes | 0.15 mm, 0.2 mm recommended | 0.35 mm |
 | Mask web | 0.10 mm | 0.15 mm (U7) |
 | Legend | lines 0.15 mm, text 1.0 mm high | text 0.15 mm lines, 1.0 mm high; **part outlines 0.12 mm lines** |
+| Legend to pad | 0.15 mm | 0.17 mm, measured on the Gerber files at 0.008 mm per pixel. KiCad does not compare the graphics of a footprint with its own pads |
 
-One thing is finer than the table: the part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them. It affects the print only, not the function. The pads of U7, a 0.65 mm pitch package, are exactly at the 0.15 mm pad-to-pad limit. Everything else has margin.
+One thing is finer than the table: the part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them. It affects the print only, not the function. The pads of U7, a 0.65 mm pitch package, are exactly at the 0.15 mm pad-to-pad limit. The next smallest margins are about 0.02 mm (legend to pad) and 0.05 mm (mask web, pad to track, ring of the four vias under U5).

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Subsea Sensor Logger")
 		(date "2026-12-22")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Real-time clock and microSD card")
 		(comment 2 "Rugged Subsea Sensor Fusion & Data Logging System")
 	)
@@ -3082,7 +3082,7 @@
 				)
 			)
 		)
-		(property "Description" "microSD card socket, hinged, surface mount, hinged, 1.9 mm high"
+		(property "Description" "microSD card socket, surface mount, hinged, 1.9 mm high"
 			(at 152.4 203.2 0)
 			(hide yes)
 			(show_name no)
