@@ -1,6 +1,6 @@
 # subsea-logger fabrication and assembly data
 
-Data issue 3, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
+Data issue 4, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
 
 The board is ready to fabricate, not yet built or tested.
 
@@ -15,11 +15,11 @@ On the order form, choose:
 | Layers | 4 |
 | Size | 100 mm x 55 mm |
 | Thickness | 1.6 mm |
-| Material | FR-4, Tg 150 |
+| Material | FR-4, Tg 150 C or higher |
 | Copper | 35 um (1 oz) outer, 15 um (0.5 oz) inner |
 | Smallest track and gap | 0.20 mm, 0.15 mm |
 | Smallest hole | 0.3 mm |
-| Via process | Tented on both sides. 4 holes under U5 and 4 under U1 are open on the top, tented on the bottom and not filled |
+| Via process | Tented on both sides. 4 holes under U5 and 4 of the 8 under U1 are open on the top, tented on the bottom and not filled |
 | Surface finish | ENIG |
 | Solder mask, legend | green, white |
 | Impedance control | No |
@@ -81,7 +81,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards with 1 oz outer copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). The figures of this board come from KiCad's rule checker.
+The limits are those JLCPCB publishes for multilayer boards with 1 oz outer copper ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read from the page itself on 2026-12-22). The figures of this board come from KiCad's rule checker and from the Gerber files.
 
 | Feature | Published limit | This board |
 |---|---|---|
@@ -97,9 +97,13 @@ The limits are those JLCPCB publishes for multilayer boards with 1 oz outer copp
 | Copper to routed edge | 0.2 mm, 0.4 mm to a V-cut | 0.50 mm |
 | Pad to track | 0.1 mm | 0.15 mm |
 | SMD pad to pad | 0.15 mm | 0.15 mm (U7) |
-| Annular ring of component holes | 0.15 mm, 0.2 mm recommended | 0.35 mm |
+| Smallest SMD pad | 0.25 mm x 0.25 mm | 0.25 mm x 0.875 mm (U5) |
+| Tracks of one net side by side | 0.25 mm | None closer, GND and GNDA included |
+| Hole of a component pad to copper, inner layers | 0.30 mm | 0.40 mm |
+| Annular ring of component holes | 0.15 mm, 0.2 mm recommended | 0.35 mm; the 8 holes in the pad of U1, which the drill file lists as component holes, 0.15 mm on layer 3 |
+| Solder mask opening to neighbouring track | 0.09 mm | 0.15 mm, the openings equal the pads |
 | Mask web | 0.10 mm | 0.15 mm (U7) |
 | Legend | lines 0.15 mm, text 1.0 mm high | text 0.15 mm lines, 1.0 mm high; **part outlines 0.12 mm lines** |
 | Legend to pad | 0.15 mm | 0.17 mm, measured on the Gerber files at 0.008 mm per pixel. KiCad does not compare the graphics of a footprint with its own pads |
 
-One thing is finer than the table: the part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them. It affects the print only, not the function. Two things are exactly on a limit, with no margin: the pads of U7, a 0.65 mm pitch package, are 0.15 mm apart, and the legend text is 1.0 mm high with 0.15 mm lines. The next smallest margins are about 0.02 mm (legend to pad) and 0.05 mm (mask web, pad to track, ring of the four vias under U5).
+One thing is finer than the table: the part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them. It affects the print only, not the function. Four things are exactly on a limit, with no margin: the pads of U7, a 0.65 mm pitch package, are 0.15 mm apart; the pads of U5 are 0.25 mm wide; the ring of the 8 holes in the pad of U1 is 0.15 mm; and the legend text is 1.0 mm high with 0.15 mm lines. The next smallest margins are about 0.02 mm (legend to pad) and 0.05 mm (mask web, pad to track, ring of the four vias under U5).

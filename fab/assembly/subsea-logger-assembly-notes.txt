@@ -2,7 +2,7 @@ SUBSEA-LOGGER ASSEMBLY NOTES
 ============================
 
 Board        subsea-logger, revision B
-Data issue   3, 2026-12-22
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 
@@ -60,6 +60,9 @@ Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-L
   - D4 to D13 (TPD1E05U06, SOD-523) are NOT symmetrical. Pin 1 is the I/O pin, pin 2 the
     ground pin. D10 and D12 return to a guard or reference net instead of ground, so do
     not copy the orientation of a neighbouring part. Follow the drawing for each one.
+    Pin 1 is at the closed end of the outline on the legend, and at the bar of the diode
+    symbol on the drawing. With J2 at the top, that is the upper end of D4 to D7, D10, D12
+    and D13, and the lower end of D8, D9 and D11.
   - D1 (SMAJ16CA) is bidirectional: no orientation. It has no cathode mark on the board.
   - J3: contact 1 is marked "1" on the legend and "pin 1" on the drawing. The hinge of the
     cover faces the nearest long edge of the board.

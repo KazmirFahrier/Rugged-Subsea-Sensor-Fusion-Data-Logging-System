@@ -2,7 +2,7 @@ SUBSEA-LOGGER FABRICATION NOTES
 ===============================
 
 Board        subsea-logger, revision B
-Data issue   3, 2026-12-22
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -20,8 +20,8 @@ should be needed.
   Smallest track / gap  0.20 mm / 0.15 mm
   Smallest hole         0.3 mm, in a 0.5 mm pad
   Vias                  through vias only, tented on both sides, except 4 holes in the pad
-                        of U5 and 4 in the pad of U1: open on the top, tented on the
-                        bottom, not filled
+                        of U5 and 4 of the 8 in the pad of U1: open on the top, tented
+                        on the bottom, not filled. The other 4 of U1 lie under the mask
   Surface finish        ENIG
   Solder mask           green, both sides
   Legend                white, both sides
@@ -69,7 +69,8 @@ should be needed.
   X runs to the right and Y upwards. The board lies between X 0 and 100
   and between Y 0 and 55.
   The Gerber and drill files are the master. If the netlist, the job file or the drawing
-  disagrees with them, please ask.
+  disagrees with them, please ask. One known difference: the job file gives 100.1 x 55.1 mm,
+  because it includes the width of the outline line. The board is 100 x 55 mm.
 
 
 3. STACKUP
@@ -89,7 +90,7 @@ should be needed.
 
   Plated, file subsea-logger-PTH.drl:
 
-    0.30 mm      305   297 vias, 8 in the pad of U1
+    0.30 mm      305   297 vias, 8 in the pad of U1 (4 of them under the mask)
     1.00 mm        5   pads of J2
     1.10 mm       14   pads of J4, J5
     1.20 mm        2   pads of J1

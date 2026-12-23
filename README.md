@@ -2,7 +2,7 @@
 
 A battery-powered data logger for long underwater deployments, as a KiCad 10 project named `subsea-logger`. It measures pressure, temperature, turbidity and dissolved oxygen, stamps the readings with a temperature-compensated clock and writes them to a microSD card. Between readings the sensors and the card are switched off.
 
-**Status: ready to fabricate, not yet built or tested.** Firmware is not part of this repository.
+**Status: ready to fabricate, not yet built or tested.** Order REV B: upload [`fab/subsea-logger-fabrication.zip`](fab/subsea-logger-fabrication.zip) with the options in [fab/README.md](fab/README.md). The board itself is not waterproof and needs a dry pressure housing. Firmware is not part of this repository.
 
 ## The board
 
@@ -101,14 +101,14 @@ Not provided: galvanic isolation of the sensors, protection against lightning or
 | `docs/design-notes.md` | Requirements with the evidence for each, calculations, power budget |
 | `fab/` | Fabrication and assembly data: two archives, their files unpacked, and a [description](fab/README.md) |
 | `Design a schematic for a rugged.pdf` | The one-page specification the design answers |
-| `Rugged Subsea Sensor Fusion & Data Logging System.md` | A copy of this README as of commit 17ff950, under the project's full name. Where the two differ, this README applies |
+| `Rugged Subsea Sensor Fusion & Data Logging System.md` | The same text as this README, under the project's full name |
 | `Reference_Block.png` | Figure 1 of Analog Devices CN-0398, a reference circuit. It is not the block diagram of this board, which is on sheet 1 |
 | `cn0398.pdf` | Analog Devices circuit note CN-0398, soil moisture and pH measurement |
 | `stm32l432kc.pdf`, `DS3231M.pdf`, `ina333.pdf`, `opa333.pdf` | Datasheets |
 
 ## Opening the project
 
-Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed.
+Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed. In the 3D view U1, F1 and J3 show only their pads: their footprints name models that KiCad 10.0.6 does not contain.
 
 ## Fabrication status
 
@@ -178,7 +178,7 @@ Not checked:
 |---|---|---|---|
 | REV A | 1 | commits 3314710, cd915bd | First version. Never built |
 | REV A | 2 | commit 52bd31c | Larger pads at F1, J3 moved by 0.4 mm and F1 by 0.2 mm, terminals J1, J4 and J5 by 0.1 mm or less, five capacitor order codes, legend. The copper differs from issue 1 although the legend still reads REV A. Never built |
-| REV B | 3 | this version | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points |
+| REV B | 3, 4 | commit 17ff950; later commits change documents only | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points. Issue 4 has clearer notes and drill drawing; its Gerber and drill files are those of issue 3 |
 
 Order only REV B.
 

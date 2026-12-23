@@ -2,7 +2,7 @@
 
 A battery-powered data logger for long underwater deployments, as a KiCad 10 project named `subsea-logger`. It measures pressure, temperature, turbidity and dissolved oxygen, stamps the readings with a temperature-compensated clock and writes them to a microSD card. Between readings the sensors and the card are switched off.
 
-**Status: ready to fabricate, not yet built or tested.** Firmware is not part of this repository.
+**Status: ready to fabricate, not yet built or tested.** Order REV B: upload [`fab/subsea-logger-fabrication.zip`](fab/subsea-logger-fabrication.zip) with the options in [fab/README.md](fab/README.md). The board itself is not waterproof and needs a dry pressure housing. Firmware is not part of this repository.
 
 ## The board
 
@@ -108,7 +108,7 @@ Not provided: galvanic isolation of the sensors, protection against lightning or
 
 ## Opening the project
 
-Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed.
+Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed. In the 3D view U1, F1 and J3 show only their pads: their footprints name models that KiCad 10.0.6 does not contain.
 
 ## Fabrication status
 
@@ -137,7 +137,7 @@ The DRC warnings:
 | `lib_footprint_mismatch` | TP1 to TP16 | The legend ring is 0.05 mm larger in radius than in the library, so that it keeps 0.19 mm from the pad |
 | `missing_courtyard` | NT1 | The net tie is copper only |
 
-ERC and DRC have no exclusions. No DRC check is switched off. ERC uses KiCad's default severities.
+ERC and DRC have no exclusions. The project switches no DRC check off. KiCad 10 leaves two checks off by default, `track_not_centered_on_via` and `tuning_profile_track_geometries`, and the project does not switch them on. A run with both on gives the same 20 warnings and nothing else. ERC uses KiCad's default severities.
 
 ### What was checked and what was not
 
@@ -168,7 +168,7 @@ For the thick-film resistors, the order codes and body sizes were compared with 
 Not checked:
 
 - **No board has been built.** Every electrical figure here is calculated from datasheet values.
-- These case sizes were read on distributor pages only, not on a maker's drawing: C1, C5 to C7, C18, the nine 1 uF and the twenty-one 100 nF capacitors, FB1 and the thin-film resistors.
+- Of the capacitors, only C21 was compared with a maker's sheet. The case sizes of all others (C1, C2, C5 to C7, C9, C11, C14, C18, C25, C27, C28, C37, C41, C44, the nine 1 uF and the twenty-one 100 nF parts) come from distributor pages or from the case code in the order code. Those of FB1 and the thin-film resistors come from distributor pages.
 - The loss of capacitance of C1 and C5 to C7 under DC voltage.
 - How far the cover of J3 opens. The Molex drawing gives no angle.
 
@@ -178,7 +178,7 @@ Not checked:
 |---|---|---|---|
 | REV A | 1 | commits 3314710, cd915bd | First version. Never built |
 | REV A | 2 | commit 52bd31c | Larger pads at F1, J3 moved by 0.4 mm and F1 by 0.2 mm, terminals J1, J4 and J5 by 0.1 mm or less, five capacitor order codes, legend. The copper differs from issue 1 although the legend still reads REV A. Never built |
-| REV B | 3 | this version | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points |
+| REV B | 3, 4 | commit 17ff950; later commits change documents only | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points. Issue 4 has clearer notes and drill drawing; its Gerber and drill files are those of issue 3 |
 
 Order only REV B.
 
