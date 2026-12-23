@@ -2,7 +2,7 @@ SUBSEA-LOGGER FABRICATION NOTES
 ===============================
 
 Board        subsea-logger, revision B
-Data issue   4, 2026-12-22
+Data issue   5, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -111,9 +111,12 @@ should be needed.
 
 5. FEATURES AT THE LIMIT OF THE PROCESS
 
-  None beyond a standard 4-layer process. The closest: the pads of U7 are 0.15 mm apart, and
-  the four vias in the pad of U5 have a 0.50 mm pad on a 0.30 mm hole. All other vias have
-  a 0.60 mm pad.
+  None beyond a standard 4-layer process, except the two points below. The closest: the pads
+  of U7 are 0.15 mm apart, the pads of U5 are 0.25 mm wide, the 8 holes in the pad of U1
+  have a 0.15 mm ring, and the four vias in the pad of U5 have a 0.50 mm pad on a 0.30 mm
+  hole. All other vias have a 0.60 mm pad.
+  Solder mask: at five pads (U5.14, U1.6, U5.25, R18.1, R47.1) a track of the pad's own net
+  passes 0.03 to 0.08 mm from the opening. If it is exposed there, nothing is shorted.
   Legend: text has 0.15 mm lines, the part outlines have 0.12 mm lines. You may widen the
   outlines to your minimum.
 
@@ -122,11 +125,13 @@ should be needed.
 
   - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger.
   - Unused inner-layer pads of vias may be removed.
-  - Solder mask openings are drawn at the size of the pads. Enlarge them for your
-    registration, as long as tracks next to pads stay covered. The narrowest gap between
+  - Solder mask openings are drawn at the size of the pads, except at the fiducials (1.0 mm
+    copper, 2.0 mm opening) and at the exposed pad of U1 (opening 2.6 x 3.1 mm). Enlarge
+    them for your registration, as long as tracks of other nets, which are 0.15 mm or more
+    away, stay covered. The narrowest gap between
     pads is 0.15 mm (U7, 0.65 mm pitch); the mask web there may be removed if it falls
     below your minimum.
-  - Do not open the solder mask over vias. The 8 holes in the pads of U1 and U5 named in
+  - Do not open the solder mask over vias. The 8 open holes (4 in U1, 4 in U5) named in
     section 1 lie inside the mask openings of those pads. That is intended: they need no
     filling, plugging or capping. The guard copper is covered by solder mask too.
   - The guards are separate copper areas around the photodiode input and the

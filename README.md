@@ -178,7 +178,7 @@ Not checked:
 |---|---|---|---|
 | REV A | 1 | commits 3314710, cd915bd | First version. Never built |
 | REV A | 2 | commit 52bd31c | Larger pads at F1, J3 moved by 0.4 mm and F1 by 0.2 mm, terminals J1, J4 and J5 by 0.1 mm or less, five capacitor order codes, legend. The copper differs from issue 1 although the legend still reads REV A. Never built |
-| REV B | 3, 4 | commit 17ff950; later commits change documents only | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points. Issue 4 has clearer notes and drill drawing; its Gerber and drill files are those of issue 3 |
+| REV B | 3 to 5 | commit 17ff950; later commits change documents only | Courtyard of F1 corrected. J3 and F1 moved by 0.50 and 0.35 mm so that both have room, and the tracks near the card socket routed again. Designators beside their parts, larger legend rings at the test points. Issues 4 and 5 have clearer notes and drawings; their Gerber and drill files are those of issue 3 |
 
 Order only REV B.
 

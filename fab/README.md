@@ -1,6 +1,6 @@
 # subsea-logger fabrication and assembly data
 
-Data issue 4, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
+Data issue 5, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
 
 The board is ready to fabricate, not yet built or tested.
 
@@ -101,9 +101,9 @@ The limits are those JLCPCB publishes for multilayer boards with 1 oz outer copp
 | Tracks of one net side by side | 0.25 mm | None closer, GND and GNDA included |
 | Hole of a component pad to copper, inner layers | 0.30 mm | 0.40 mm |
 | Annular ring of component holes | 0.15 mm, 0.2 mm recommended | 0.35 mm; the 8 holes in the pad of U1, which the drill file lists as component holes, 0.15 mm on layer 3 |
-| Solder mask opening to neighbouring track | 0.09 mm | 0.15 mm, the openings equal the pads |
+| Solder mask opening to neighbouring track | 0.09 mm | 0.15 mm to tracks of other nets. **0.03 to 0.08 mm to a track of the pad's own net at five pads** (U5.14, U1.6, U5.25, R18.1, R47.1) |
 | Mask web | 0.10 mm | 0.15 mm (U7) |
 | Legend | lines 0.15 mm, text 1.0 mm high | text 0.15 mm lines, 1.0 mm high; **part outlines 0.12 mm lines** |
 | Legend to pad | 0.15 mm | 0.17 mm, measured on the Gerber files at 0.008 mm per pixel. KiCad does not compare the graphics of a footprint with its own pads |
 
-One thing is finer than the table: the part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them. It affects the print only, not the function. Four things are exactly on a limit, with no margin: the pads of U7, a 0.65 mm pitch package, are 0.15 mm apart; the pads of U5 are 0.25 mm wide; the ring of the 8 holes in the pad of U1 is 0.15 mm; and the legend text is 1.0 mm high with 0.15 mm lines. The next smallest margins are about 0.02 mm (legend to pad) and 0.05 mm (mask web, pad to track, ring of the four vias under U5).
+Two things are finer than the table. The part outlines on the legend are 0.12 mm lines, as in the KiCad library. The fabrication notes let the fabricator widen them, and it affects the print only, not the function. At five pads on layer 1, a track of the pad's own net passes 0.03 to 0.08 mm from the solder mask opening. If a track is exposed there, nothing is shorted, because pad and track are the same net. The openings equal the pads, except at the three fiducials (1.0 mm copper, 2.0 mm opening) and at the exposed pad of U1 (opening 2.6 mm x 3.1 mm, smaller than the copper). Four things are exactly on a limit, with no margin: the pads of U7, a 0.65 mm pitch package, are 0.15 mm apart; the pads of U5 are 0.25 mm wide; the ring of the 8 holes in the pad of U1 is 0.15 mm; and the legend text is 1.0 mm high with 0.15 mm lines. The next smallest margins are about 0.02 mm (legend to pad) and 0.05 mm (mask web, pad to track, ring of the four vias under U5).
