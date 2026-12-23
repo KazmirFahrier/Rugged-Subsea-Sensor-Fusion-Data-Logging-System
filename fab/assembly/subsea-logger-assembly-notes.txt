@@ -2,7 +2,7 @@ SUBSEA-LOGGER ASSEMBLY NOTES
 ============================
 
 Board        subsea-logger, revision A
-Data issue   1, 2026-12-22
+Data issue   2, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 
@@ -30,8 +30,10 @@ Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-L
   the same as in the Gerber and drill files.
   X runs to the right and Y upwards. Both files use the view from the top side: the X of
   bottom-side parts is not mirrored.
-  Rotations are as KiCad reports them. Check the orientation of polarised parts against
-  the drawing and the legend.
+  Rotation is in degrees counter-clockwise, seen from the top. Zero is the orientation of
+  the KiCad library: pin 1 of the ICs at the top left, pad 1 of two-pad parts on the left.
+  The coordinates of J1, J2, J4 and J5 are those of pin 1, not of the body centre.
+  Check the orientation of polarised parts against the drawing and the legend.
   The two files list the 134 parts of the BOM. The fiducials are not in the list. They are
   at X, Y = 13.0, 51.5 (FID1), 89.0, 3.0 (FID2) and 13.0, 3.5 (FID3).
 
@@ -46,6 +48,11 @@ Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-L
   - No part: test points TP1 to TP16, net tie NT1 (copper only), mounting holes H1 to H4.
 
 
+  Substitutes: resistors and capacitors may be replaced by parts of the same value, size,
+  tolerance, dielectric and an equal or higher voltage and power rating. Ask before you
+  replace any other part, and before you replace R26, R29, R48 and R49 (0.1 %, 25 ppm/K).
+
+
 4. POLARITY AND ORIENTATION
 
   - Pin 1 of U1 to U11: see the legend and the drawing.
@@ -53,7 +60,9 @@ Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-L
   - D4 to D13 (TPD1E05U06, SOD-523) are NOT symmetrical. Pin 1 is the I/O pin, pin 2 the
     ground pin. D10 and D12 return to a guard or reference net instead of ground, so do
     not copy the orientation of a neighbouring part. Follow the drawing for each one.
-  - D1 (SMAJ16CA) is bidirectional: no orientation.
+  - D1 (SMAJ16CA) is bidirectional: no orientation. It has no cathode mark on the board.
+  - J3: contact 1 is marked "1" on the legend and "pin 1" on the drawing. The hinge of the
+    cover faces the nearest long edge of the board.
   - J2 pin 1 is VCC (3.3 V). J1 pin 1 is battery plus.
   - U1 and U5 have an exposed pad that must be soldered.
 
@@ -71,6 +80,15 @@ Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-L
   The paste files give the apertures. Apertures are drawn at pad size, divided
   into windows on the exposed pads of U1 and U5. Suggested stencil: 0.12 mm.
   The fiducials and test points have no paste.
+
+
+  Solder and inspection:
+
+  - Lead-free solder, SAC305 or your standard equivalent.
+  - Workmanship IPC-A-610 class 2.
+  - U1 and U5 have joints under the body. Inspect them by X-ray on the first boards.
+  - The holes in the pads of U1 and U5 are not filled and are tented on the bottom. A little
+    solder may enter them.
 
 
 7. CLEANING AND COATING

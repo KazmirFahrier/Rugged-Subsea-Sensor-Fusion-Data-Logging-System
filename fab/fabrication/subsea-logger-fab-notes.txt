@@ -2,7 +2,7 @@ SUBSEA-LOGGER FABRICATION NOTES
 ===============================
 
 Board        subsea-logger, revision A
-Data issue   1, 2026-12-22
+Data issue   2, 2026-12-22
 Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -19,7 +19,9 @@ should be needed.
   Finished copper       35 um (1 oz) outer, 15 um (0.5 oz) inner
   Smallest track / gap  0.20 mm / 0.15 mm
   Smallest hole         0.3 mm, in a 0.5 mm pad
-  Vias                  through vias only, tented on both sides
+  Vias                  through vias only, tented on both sides, except 4 holes in the pad
+                        of U5 and 4 in the pad of U1: open on the top, tented on the
+                        bottom, not filled
   Surface finish        ENIG
   Solder mask           green, both sides
   Legend                white, both sides
@@ -87,7 +89,7 @@ should be needed.
 
   Plated, file subsea-logger-PTH.drl:
 
-    0.30 mm      309   301 vias, pads of U1
+    0.30 mm      304   296 vias, 8 in the pad of U1
     1.00 mm        5   pads of J2
     1.10 mm       14   pads of J4, J5
     1.20 mm        2   pads of J1
@@ -123,7 +125,9 @@ should be needed.
     registration, as long as tracks next to pads stay covered. The narrowest gap between
     pads is 0.15 mm (U7, 0.65 mm pitch); the mask web there may be removed if it falls
     below your minimum.
-  - Do not open the solder mask over vias. The guard copper is covered by solder mask too.
+  - Do not open the solder mask over vias. The 8 holes in the pads of U1 and U5 named in
+    section 1 lie inside the mask openings of those pads. That is intended: they need no
+    filling, plugging or capping. The guard copper is covered by solder mask too.
   - The guards are separate copper areas around the photodiode input and the
     dissolved-oxygen input, near the sensor terminals. They are intended.
   - The ground copper is split into two nets, GND and GNDA. They meet only at the net tie

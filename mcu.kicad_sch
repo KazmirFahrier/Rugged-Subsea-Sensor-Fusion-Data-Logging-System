@@ -3550,7 +3550,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 176.53 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -3572,7 +3572,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 176.53 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -4291,7 +4291,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Pin header, 5 positions, 2.54 mm pitch, pin header 1x5, 2.54 mm"
 			(at 370.84 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4412,7 +4412,7 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead, small symbol"
+		(property "Description" "Ferrite bead, 0603, 600 ohm at 100 MHz, 0.5 A"
 			(at 247.65 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4966,7 +4966,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 163.83 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5314,7 +5314,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 149.86 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -5336,7 +5336,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 149.86 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -5662,7 +5662,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 226.06 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5684,7 +5684,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 226.06 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5854,7 +5854,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5876,7 +5876,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6046,7 +6046,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0805, 16 V, X7R, 10 %"
 			(at 154.94 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6068,7 +6068,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71C475KA73L"
+		(property "MPN" "GCM21BR71C475KA73L"
 			(at 154.94 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6160,7 +6160,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 237.49 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6274,7 +6274,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 165.1 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6296,7 +6296,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 165.1 102.87 0)
 			(hide yes)
 			(show_name no)

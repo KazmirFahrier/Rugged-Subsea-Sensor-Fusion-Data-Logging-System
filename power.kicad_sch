@@ -662,6 +662,158 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
@@ -823,171 +975,6 @@
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Device:Polyfuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Polyfuse"
-				(at 2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Polyfuse_0_1"
-				(polyline
-					(pts
-						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 2.54)
-					(end 0.762 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Polyfuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5452,7 +5439,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 1206, 50 V, X7R, 10 %"
 			(at 160.02 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5566,7 +5553,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 116.84 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -5588,7 +5575,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 116.84 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -5838,7 +5825,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 71.12 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -5950,7 +5937,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 307.34 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6220,7 +6207,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 106.68 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -6242,7 +6229,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 106.68 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -6412,7 +6399,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 190.5 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6434,7 +6421,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 190.5 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6526,7 +6513,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 55.88 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -6640,7 +6627,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 81.28 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6754,7 +6741,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 88.9 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -6868,7 +6855,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "Zener diode, SOD-123, 15 V, 5 %, 0.5 W"
 			(at 93.98 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7608,7 +7595,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 264.16 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7878,7 +7865,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 88.9 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -8072,7 +8059,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Screw terminal, 2 positions, 3.5 mm pitch, PT 1,5/ 2-3,5-H"
 			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -8304,7 +8291,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 1206, 25 V, X5R, 10 %"
 			(at 302.26 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8315,7 +8302,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 302.26 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8326,7 +8313,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 302.26 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8418,7 +8405,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 1206, 25 V, X5R, 10 %"
 			(at 287.02 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8429,7 +8416,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 287.02 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8440,7 +8427,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 287.02 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8610,7 +8597,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0805, 16 V, X5R, 10 %"
 			(at 118.11 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -8724,7 +8711,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 172.72 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -8964,7 +8951,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, C0G, 5 %"
 			(at 176.53 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9156,7 +9143,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 71.12 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -9346,7 +9333,7 @@
 				)
 			)
 		)
-		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
+		(property "Description" "Switching diode, SOD-123, 75 V, 0.15 A"
 			(at 35.56 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9460,7 +9447,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 271.78 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9729,7 +9716,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 50.8 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9841,7 +9828,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 215.9 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9955,7 +9942,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 229.87 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -9977,7 +9964,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 229.87 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10069,7 +10056,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 259.08 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10767,7 +10754,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 104.14 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -10881,7 +10868,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 175.26 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -11019,7 +11006,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Polyfuse")
+		(lib_id "Device:Fuse")
 		(at 43.18 50.8 90)
 		(unit 1)
 		(body_style 1)
@@ -11071,7 +11058,7 @@
 				)
 			)
 		)
-		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+		(property "Description" "Resettable fuse, polymer, 1812, hold 0.5 A, trip 1.0 A, 30 V"
 			(at 43.18 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11263,7 +11250,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, C0G, 5 %"
 			(at 267.97 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -11377,7 +11364,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 259.08 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -12053,7 +12040,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 259.08 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12075,7 +12062,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 259.08 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12167,7 +12154,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 25 V, X7R, 10 %"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12189,7 +12176,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "GRT188R71E105KE13D"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12794,7 +12781,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0805, 50 V, X7R, 10 %"
 			(at 67.31 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12816,7 +12803,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "GCM21BR71H105KA03L"
 			(at 67.31 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -13144,7 +13131,7 @@
 				)
 			)
 		)
-		(property "Description" "400W bidirectional Transient Voltage Suppressor, 16.0Vr, SMA(DO-214AC)"
+		(property "Description" "Surge suppressor (TVS), SMA, 16 V stand-off, 400 W, bidirectional"
 			(at 60.96 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -13334,7 +13321,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Inductor, shielded, 10 uH, 20 %, Isat 4.9 A"
 			(at 246.38 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -13602,7 +13589,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 226.06 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -13624,7 +13611,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 226.06 38.1 0)
 			(hide yes)
 			(show_name no)

@@ -3021,7 +3021,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 289.56 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -3369,7 +3369,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 226.06 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -3391,7 +3391,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 226.06 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -3483,7 +3483,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thin film, 0603, 0.1 W, 0.1 %, 25 ppm/K"
 			(at 142.24 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3595,7 +3595,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0805, 0.5 W, 5 %, anti-surge"
 			(at 111.76 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3709,7 +3709,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 302.26 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -3731,7 +3731,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 302.26 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4056,7 +4056,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 168.91 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4078,7 +4078,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 168.91 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4168,7 +4168,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0805, 0.5 W, 5 %, anti-surge"
 			(at 119.38 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -4283,7 +4283,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "ESD protection diode, unidirectional, SOD-523, 5.5 V stand-off, leakage 10 nA max, 0.42 pF"
 			(at 101.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4476,7 +4476,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "ESD protection diode, unidirectional, SOD-523, 5.5 V stand-off, leakage 10 nA max, 0.42 pF"
 			(at 101.6 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -4668,7 +4668,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, C0G, 5 %"
 			(at 121.92 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -4780,7 +4780,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 195.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4972,7 +4972,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 208.28 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5086,7 +5086,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 147.32 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5108,7 +5108,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 147.32 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5200,7 +5200,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 208.28 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5222,7 +5222,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 208.28 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5680,7 +5680,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 208.28 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -5795,7 +5795,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "ESD protection diode, unidirectional, SOD-523, 5.5 V stand-off, leakage 10 nA max, 0.42 pF"
 			(at 99.06 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -6455,7 +6455,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 254 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -6477,7 +6477,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 254 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -6569,7 +6569,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 147.32 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -6591,7 +6591,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 147.32 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -6917,7 +6917,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, C0G, 5 %"
 			(at 121.92 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7031,7 +7031,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor, ceramic, 0603, 50 V, X7R, 10 %"
 			(at 133.35 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -7053,7 +7053,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GCM188R71H104KA57D"
 			(at 133.35 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -7146,7 +7146,7 @@
 				)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "ESD protection diode, unidirectional, SOD-523, 5.5 V stand-off, leakage 10 nA max, 0.42 pF"
 			(at 116.84 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7258,7 +7258,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 134.62 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7370,7 +7370,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0603, 0.1 W, 1 %"
 			(at 134.62 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7617,7 +7617,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Screw terminal, 6 positions, 2.54 mm pitch, MPT 0,5/ 6-2,54"
 			(at 27.94 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7741,7 +7741,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0805, 0.5 W, 5 %, anti-surge"
 			(at 106.68 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -7853,7 +7853,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thick film, 0805, 0.5 W, 5 %, anti-surge"
 			(at 111.76 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8045,7 +8045,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, thin film, 0603, 0.1 W, 0.1 %, 25 ppm/K"
 			(at 106.68 125.73 0)
 			(hide yes)
 			(show_name no)

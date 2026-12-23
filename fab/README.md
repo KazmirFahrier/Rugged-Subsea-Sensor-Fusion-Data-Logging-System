@@ -1,6 +1,6 @@
 # subsea-logger fabrication and assembly data
 
-Data issue 1, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
+Data issue 2, generated on 2026-12-22 with KiCad 10.0.6 from `subsea-logger.kicad_pcb` and `subsea-logger.kicad_sch` in this repository.
 
 The board is ready to fabricate, not yet built or tested.
 
@@ -19,7 +19,7 @@ On the order form, choose:
 | Copper | 35 um (1 oz) outer, 15 um (0.5 oz) inner |
 | Smallest track and gap | 0.20 mm, 0.15 mm |
 | Smallest hole | 0.3 mm |
-| Via process | tented on both sides |
+| Via process | Tented on both sides. 4 holes under U5 and 4 under U1 are open on the top, tented on the bottom and not filled |
 | Surface finish | ENIG |
 | Solder mask, legend | green, white |
 | Impedance control | No |
@@ -31,7 +31,7 @@ If the form has a remark field, write "See subsea-logger-fab-notes.txt in the ar
 
 ## Contents
 
-The two folders hold the files of the two archives, unpacked.
+`fabrication/` holds the 18 files of the fabrication archive. `assembly/` holds 5 of the 8 files of the assembly archive; the other three, the two paste files and the board outline, are the same files as in `fabrication/`.
 
 | Path | Content |
 |---|---|
@@ -53,9 +53,9 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## How the data was checked
 
-**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 1 warning (footprint type of U1, explained in the main README), 0 differences between board and schematic. A second refill leaves the board file unchanged.
+**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 4 warnings (listed in the main README), 0 differences between board and schematic. A second refill leaves the board file unchanged.
 
-**2. The Gerber files carry the netlist.** The nets were rebuilt from the four copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 711 test points on 100 nets.
+**2. The Gerber files carry the netlist.** The nets were rebuilt from the four copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 706 test points on 100 nets.
 
 - Split nets: none.
 - Joined nets: GND and GNDA, at NT1. No others. The schematic intends one joint, GND to GNDA at NT1.

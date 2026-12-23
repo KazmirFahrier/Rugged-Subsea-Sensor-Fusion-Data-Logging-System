@@ -4,7 +4,7 @@ Project `subsea-logger`, revision A, 2026-12-22. All figures are calculated from
 
 ## 1. Requirements and evidence
 
-S1 to S12 come from the specification PDF, D1 to D15 from the project's earlier description.
+S1 to S12 come from the specification PDF, D1 to D15 from the README.md of this repository at commit 204207a, which described the intended design.
 
 | ID | Requirement | Evidence | Sheet |
 |---|---|---|---|
@@ -17,7 +17,7 @@ S1 to S12 come from the specification PDF, D1 to D15 from the project's earlier 
 | S7 | Clock that keeps time over temperature | U6 DS3231M, 5 ppm over -45 to 85 C | 4 |
 | S8 | Clear functional organisation | One function per sheet, block diagram on sheet 1 | 1 |
 | S9 | Grounding and decoupling | GND, GNDA, NT1; 100 nF at every amplifier and at each VDD pin | 2 to 6 |
-| S10 | Reliable interconnection of the subsystems | Exported netlist equal to an independent pin list | all |
+| S10 | Reliable interconnection of the subsystems | ERC 0 errors; board against schematic 0 differences | all |
 | S11 | No ERC errors | 0 errors, 0 warnings on the final files | all |
 | S12 | Protection balanced with battery life; leakage and digital noise | Protection adds no standing current at 12 V (section 2); sections 8 and 11 | 2, 5, 6 |
 | D1 | STM32L432KBUx | U5 STM32L432KBU6 | 3 |
@@ -41,7 +41,7 @@ S1 to S12 come from the specification PDF, D1 to D15 from the project's earlier 
 | Item | Value | Source |
 |---|---|---|
 | F1 MF-MSMF050/30X-2 | hold 0.5 A, trip 1.0 A, 30 V, at most 1.3 ohm | Bourns MF-MSMF datasheet, electrical table |
-| D1 SMAJ16CA | 16 V stand-off, clamps at 26 V | Distributor's parameter table |
+| D1 SMAJ16CA | 16 V stand-off, clamps at 26 V | Littelfuse SMAJ series datasheet, electrical table |
 | Q1 Si2319CDS | -40 V, VGS limit 20 V, 0.108 ohm at VGS = -4.5 V | Vishay datasheet, specification table |
 | D2 BZT52C15 | 13.8 to 15.6 V at 5 mA | Diodes Incorporated datasheet, electrical table |
 
@@ -68,7 +68,7 @@ Without R4 the result is 1.000 V x (1 + 100 k / 47 k) = 3.128 V. With the refere
 
 The ripple is above the 20 to 40 % of the maximum output current that section 9.2.2.4 suggests at 12 V and above. The table value is kept because the internal compensation is specified for it.
 
-**Capacitors.** 2 x 22 uF at the output, 4.7 uF + 220 nF at the input, 100 nF bootstrap, 1 uF at VCC: all as in Table 9-2. The input capacitors are rated 50 V. Capacitive output ripple by equation 7, with 44 uF nominal and ESR neglected: 0.66 A / (8 x 400 kHz x 44 uF) = 4.7 mV. DC bias lowers the capacitance and raises this figure.
+**Capacitors.** 2 x 22 uF at the output, 4.7 uF + 220 nF at the input, 100 nF bootstrap, 1 uF at VCC: all as in Table 9-2. The input capacitors are rated 50 V. Capacitive output ripple by equation 7, with 44 uF nominal and ESR neglected: 0.66 A / (8 x 400 kHz x 44 uF) = 4.7 mV. DC bias lowers the capacitance and raises this figure; the bias curves were not checked.
 
 EN is tied to VIN, which the datasheet allows. PG is not used.
 
@@ -89,12 +89,13 @@ R6 and R7 hold both switches off during reset.
 ## 5. Clock supply, U2 and U6
 
 - U6 runs from VBAT with VCC grounded (DS3231M datasheet Figure 5, page 9).
-- Timekeeping current, including the averaged temperature conversion: 2 uA typical, 3.0 uA maximum at 3.63 V (page 3). On VCC the standby current is 130 uA maximum (page 2).
+- Timekeeping current, including the averaged temperature conversion: 2 uA typical, 3.0 uA maximum at 3.63 V (page 3), with the 32 kHz output off. EN32KHZ is 1 at power-up, so the firmware must clear it. On VCC the standby current is 130 uA maximum (page 2).
 - U2 ground current: 3.2 uA typical (TPS715 datasheet, electrical characteristics).
 - Total: 5.2 uA typical.
 - I2C active current: 70 uA maximum at 3.63 V (page 3). It flows only during a transfer.
+- I2C pull-ups: 2 x 3.0 V / 4.7 kohm = 1.28 mA while both lines are low. This current comes through R5 and drops 1.28 V there. With 0.7 V at D3, U2 then needs a battery of about 5 V. During short transfers C7 to C9 carry the load.
 
-U6 works down to 2.3 V. After the battery is removed, C8 + C9 (11 uF nominal) fall from 3.0 V to 2.3 V in about 4 s at 2 uA, less with capacitor bias and tolerance. This is not a backup for a battery change.
+U6 works down to 2.3 V. After the battery is removed, C8 + C9 (11 uF nominal) fall from 3.0 V to 2.3 V. With C23 and C24 the nominal capacitance is 12.1 uF. At the 2 uA of U6 alone this takes 4.2 s; if the ground current of U2 (3.2 uA) also loads the rail it takes 1.6 s, and capacitor bias and tolerance shorten both. Count on a few seconds at most. This is not a backup for a battery change.
 
 **Interrupt level.** R17 is 1 Mohm to +3V0. The worst-case high level at PA0 is 2.68 V; the pin needs 0.7 x 3.306 V = 2.31 V (DS11451 Table 57).
 
@@ -224,6 +225,7 @@ Not included: leakage of D1, D3 and Q1, and the self-discharge of the battery. A
 | 350 ohm bridge | 7.3 mA | section 7 |
 | 1 kohm bridge | 3.0 mA | section 7 |
 | Amplifiers U7 to U11 | 0.12 mA | INA333 50 uA, OPA333 17 uA each |
+| I2C pull-ups, both lines low, from +3V0 | 1.28 mA | section 5; only during transfers, not in the example below |
 | NTC and reference divider | 0.21 mA | 3.306 V / 20 k and / 78 k |
 | Turbidity LED | 9.7 mA | section 8 |
 | microSD card | 50 mA | **Assumed.** Use the figure of your card |
@@ -264,4 +266,4 @@ The width of 55 mm follows from the left edge: the two sensor terminals take 38.
 
 ## 13. Datasheets used
 
-In the repository: STM32L432KB/KC (DS11451 Rev 4), DS3231M, INA333 (SBOS445C), OPA333, CN-0398. From the manufacturers: Texas Instruments LMR33610 (SNVSBI9A), TPS715, TPS22917 (SLVSDW8B), TPD1E05U06; Vishay Si2319CDS; onsemi BSS138; Nexperia BSS84; Diodes Incorporated BZT52C and 1N4148W; Bourns MF-MSMF; Coilcraft XAL50xx.
+In the repository: STM32L432KB/KC (DS11451 Rev 4), DS3231M, INA333 (SBOS445C), OPA333, CN-0398. From the manufacturers: Texas Instruments LMR33610 (SNVSBI9A), TPS715, TPS22917 (SLVSDW8B), TPD1E05U06; Vishay Si2319CDS; onsemi BSS138; Nexperia BSS84; Diodes Incorporated BZT52C and 1N4148W; Bourns MF-MSMF; Coilcraft XAL50xx; Littelfuse SMAJ.
