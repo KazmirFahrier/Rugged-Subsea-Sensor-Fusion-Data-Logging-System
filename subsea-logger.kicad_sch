@@ -856,7 +856,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "H3")
 					(unit 1)
@@ -929,7 +929,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "H2")
 					(unit 1)
@@ -1002,7 +1002,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "H4")
 					(unit 1)
@@ -1076,7 +1076,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "FID2")
 					(unit 1)
@@ -1150,7 +1150,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "FID3")
 					(unit 1)
@@ -1223,7 +1223,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "H1")
 					(unit 1)
@@ -1297,7 +1297,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(reference "FID1")
 					(unit 1)
@@ -1414,7 +1414,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(page "4")
 				)
@@ -1510,7 +1510,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(page "5")
 				)
@@ -1596,7 +1596,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(page "2")
 				)
@@ -1822,7 +1822,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(page "3")
 				)
@@ -1908,7 +1908,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "subsea-logger"
 				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
 					(page "6")
 				)
