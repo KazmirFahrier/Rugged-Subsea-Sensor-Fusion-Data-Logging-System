@@ -1,0 +1,1923 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7e704938-9468-9845-08cc-575b74d01dd3")
+	(paper "A3")
+	(title_block
+		(title "Subsea Sensor Logger")
+		(date "2026-12-22")
+		(rev "A")
+		(comment 1 "Block diagram")
+		(comment 2 "Rugged Subsea Sensor Fusion & Data Logging System")
+	)
+	(lib_symbols
+		(symbol "Mechanical:Fiducial"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FID"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fiducial"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fiducial Marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fiducial marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Fiducial*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fiducial_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 287.02 177.8)
+		(end 403.86 223.52)
+		(stroke
+			(width 0.15)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f8044476-6735-7df4-4ab3-c1fa480f16db")
+	)
+	(text "Subsea Sensor Logger"
+		(exclude_from_sim no)
+		(at 17.78 27.94 0)
+		(effects
+			(font
+				(size 4 4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "42867231-3c93-d012-05f3-5b30aa8b8d06")
+	)
+	(text "MECHANICAL"
+		(exclude_from_sim no)
+		(at 288.29 181.1 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "6cf1d627-5da3-334f-2005-bd83bf96af55")
+	)
+	(text "STM32L432 data logger for pressure, temperature, turbidity and dissolved oxygen.\nSheet 1: block diagram.  2: power.  3: microcontroller.  4: clock and card.  5, 6: analog front end."
+		(exclude_from_sim no)
+		(at 17.78 33.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "a6737dc7-599c-e8a8-0b6c-1211d64c1832")
+	)
+	(text "Supply rails (global):\n+BATT      protected battery, 4.5 V to 16 V\n+3V3       buck converter, always on\n+3V0       RTC supply, always on\n+3V3_AFE   switched, analog front end\n+3V3_SD    switched, microSD card\nVDDA       ADC supply and reference\nGND, GNDA  joined at NT1 (sheet 3)"
+		(exclude_from_sim no)
+		(at 287.02 58.42 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "d91f1dee-b1f8-1342-4f0b-c9ec2c97e4e1")
+	)
+	(text "H1 to H4: 3.2 mm holes for M3, not plated.\nFID1 to FID3: 1 mm fiducials, top side."
+		(exclude_from_sim no)
+		(at 289.56 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "dd066c1f-625a-e1c4-9a95-cb831e2a92db")
+	)
+	(junction
+		(at 236.22 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "041fdcdb-63a8-106a-11fb-4774103f7cfa")
+	)
+	(junction
+		(at 236.22 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "10abd3ca-e804-675e-9dde-395ccfac436f")
+	)
+	(junction
+		(at 236.22 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1bca2524-32f5-e237-a497-d633e7339ca8")
+	)
+	(junction
+		(at 236.22 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2d20cee0-2482-dee8-323b-16c25a1accfb")
+	)
+	(junction
+		(at 116.84 187.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "32044028-5250-28f4-2851-e1ada53571c5")
+	)
+	(junction
+		(at 116.84 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4463567e-339b-63e2-81d9-fb8d037dbc61")
+	)
+	(junction
+		(at 116.84 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5da4c27c-54fd-1251-9b1b-7d84b655b9f3")
+	)
+	(junction
+		(at 116.84 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "66b358f7-919c-8d0e-0cdc-380180c46be3")
+	)
+	(junction
+		(at 116.84 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a68adff-2fbe-a5a3-40ff-4622688057d7")
+	)
+	(junction
+		(at 116.84 193.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "737ab4fc-9cd9-1ca9-7bbb-d274d75a6b00")
+	)
+	(junction
+		(at 236.22 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "80cc066e-1504-6489-8a4b-a554cb5a5e96")
+	)
+	(junction
+		(at 236.22 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9e69b5b5-71dc-e65f-c68b-1c84205914eb")
+	)
+	(junction
+		(at 116.84 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a8201a29-5c59-cb62-893c-5fdeebdd8300")
+	)
+	(junction
+		(at 116.84 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "acb5b640-0812-7542-3ef5-49dd7994dbd7")
+	)
+	(junction
+		(at 116.84 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aec8f0aa-db81-a002-564e-eff21db6cfe6")
+	)
+	(junction
+		(at 116.84 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bf0d39b7-cc88-c9e6-e47e-8fd76590d467")
+	)
+	(junction
+		(at 236.22 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c0bb0e88-8613-4157-1902-fcad0710f5ae")
+	)
+	(junction
+		(at 116.84 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d27a78e4-4b6d-ec2d-acdd-17ce56d2adc5")
+	)
+	(junction
+		(at 116.84 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ee30667e-f8bc-52af-e98c-068a47899efd")
+	)
+	(wire
+		(pts
+			(xy 226.06 152.4) (xy 287.02 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0950d7bf-e394-1f84-350a-5b5354d91947")
+	)
+	(wire
+		(pts
+			(xy 226.06 121.92) (xy 287.02 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0aeb7767-40c7-89cb-aebb-8ef8a0d23a04")
+	)
+	(wire
+		(pts
+			(xy 226.06 142.24) (xy 287.02 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f735f32-bc81-e076-cccb-82d1eb713405")
+	)
+	(wire
+		(pts
+			(xy 106.68 142.24) (xy 132.08 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36067d8f-c8a4-449b-8262-b7b2392ac732")
+	)
+	(wire
+		(pts
+			(xy 226.06 116.84) (xy 287.02 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f7ff237-39bf-57c4-165e-2ee900c005c7")
+	)
+	(wire
+		(pts
+			(xy 106.68 121.92) (xy 165.1 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4baa84d6-b507-63ad-1727-384cf8462a3a")
+	)
+	(wire
+		(pts
+			(xy 106.68 116.84) (xy 165.1 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55e63a75-7f41-ba26-5b06-e574a00d06a6")
+	)
+	(wire
+		(pts
+			(xy 132.08 175.26) (xy 106.68 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57a1605a-02e8-ff39-0ada-a76262d16efb")
+	)
+	(wire
+		(pts
+			(xy 106.68 127) (xy 165.1 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e865212-e762-ceca-fe87-ef8047fd99b3")
+	)
+	(wire
+		(pts
+			(xy 106.68 182.88) (xy 165.1 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fca9f15-2485-d8c7-cc1b-18a04daf8284")
+	)
+	(wire
+		(pts
+			(xy 226.06 127) (xy 287.02 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62977bc4-f5ef-b87f-c640-686ceade2c95")
+	)
+	(wire
+		(pts
+			(xy 106.68 193.04) (xy 165.1 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a64c05e-8fc0-cfa5-2e3f-e8eb7cfedfc3")
+	)
+	(wire
+		(pts
+			(xy 226.06 147.32) (xy 287.02 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c5eed40-693f-77df-8a91-109069e6575f")
+	)
+	(wire
+		(pts
+			(xy 106.68 187.96) (xy 165.1 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "859ef57f-d8ea-f296-5fbe-e99a31e539f3")
+	)
+	(wire
+		(pts
+			(xy 106.68 81.28) (xy 165.1 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1091377-8b56-dfe1-419b-973d49221cb7")
+	)
+	(wire
+		(pts
+			(xy 106.68 71.12) (xy 165.1 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a178e395-749a-a8d3-8375-8fba465178de")
+	)
+	(wire
+		(pts
+			(xy 106.68 132.08) (xy 165.1 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afd88b12-21d5-3eff-886a-cf5a6a6a6515")
+	)
+	(wire
+		(pts
+			(xy 106.68 66.04) (xy 165.1 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d606a011-d0e6-7300-cad8-33efb7644961")
+	)
+	(wire
+		(pts
+			(xy 132.08 142.24) (xy 132.08 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcab9e47-a433-1feb-f912-6843ef9e977c")
+	)
+	(wire
+		(pts
+			(xy 226.06 137.16) (xy 287.02 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2a0171a-4d5d-1555-af49-69020f1e6a28")
+	)
+	(wire
+		(pts
+			(xy 106.68 76.2) (xy 165.1 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6c69922-79e2-ac0d-40d7-4cfdf7733cf2")
+	)
+	(label "ADC_VBAT"
+		(at 116.84 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22d9c212-6f9c-a04e-31fb-7bb1c316f171")
+	)
+	(label "VREF"
+		(at 116.84 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b24d13b-d21d-180e-7b7d-d5847247d805")
+	)
+	(label "SPI_SCK"
+		(at 236.22 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34ef7382-f488-a00b-7c15-a0a8f1109818")
+	)
+	(label "ADC_VREF"
+		(at 116.84 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a9d4c74-b267-acb7-ffae-f759404089bb")
+	)
+	(label "VBAT_SENSE_EN"
+		(at 116.84 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f289a18-489b-9b7c-e88d-f62479417bb4")
+	)
+	(label "I2C_SCL"
+		(at 236.22 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ddf879f-3d75-0d37-2d5a-7aa74b354532")
+	)
+	(label "ADC_EXC"
+		(at 116.84 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bed8814-0975-2905-de09-56cdec7154d8")
+	)
+	(label "ADC_PRESS"
+		(at 116.84 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "824c7409-4058-627b-86f2-b5778c9f75fd")
+	)
+	(label "SPI_MOSI"
+		(at 236.22 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a20e7609-70f0-b339-145c-5644a2b131d0")
+	)
+	(label "SD_EN"
+		(at 116.84 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a968f7c8-a8ce-8254-b5c4-73ce2fc2bc13")
+	)
+	(label "ADC_TEMP"
+		(at 116.84 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "af9a3df0-25d0-9c6f-d384-1dfa0f721d3a")
+	)
+	(label "ADC_DO"
+		(at 116.84 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0423c05-3bfd-2bec-5a44-1d0f52924d9b")
+	)
+	(label "SD_CS"
+		(at 236.22 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b30c5d3b-47c8-4d5a-2d7a-e8ec3956446f")
+	)
+	(label "TURB_LED"
+		(at 116.84 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b866335d-19c3-89c0-5736-3d48e5e7fa15")
+	)
+	(label "ADC_TURB"
+		(at 116.84 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce54e423-4536-2556-34ef-25ede18b6755")
+	)
+	(label "RTC_INT"
+		(at 236.22 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d61902be-34b3-626d-2d69-a16d9ab07903")
+	)
+	(label "I2C_SDA"
+		(at 236.22 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e189dbc9-834d-e1f7-d5a4-fd41bf3d53bc")
+	)
+	(label "SPI_MISO"
+		(at 236.22 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f13ea2cf-69d3-e116-321c-8c8a2b93c5e2")
+	)
+	(label "AFE_EN"
+		(at 116.84 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fe1ecfc3-2235-93ac-ff62-c0363f37eddc")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 330.2 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "63449cb9-bc41-6187-3f11-f1e49959a55f")
+		(property "Reference" "H3"
+			(at 330.2 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 330.2 201.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 330.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 330.2 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 314.96 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f188d99-f05b-5d0e-c58a-a3b2a5c44195")
+		(property "Reference" "H2"
+			(at 314.96 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 314.96 201.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 314.96 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 314.96 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 345.44 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "974ffb00-e601-970f-0979-a58c2afd98d4")
+		(property "Reference" "H4"
+			(at 345.44 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 345.44 201.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 345.44 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 345.44 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 375.92 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "9e165ad2-03af-4fb6-866a-ed074318f5db")
+		(property "Reference" "FID2"
+			(at 375.92 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 375.92 201.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 375.92 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 375.92 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "FID2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 388.62 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c9f4c5a9-bbfd-a7c3-e6e4-f83cbe151dd1")
+		(property "Reference" "FID3"
+			(at 388.62 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 388.62 201.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 388.62 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 388.62 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 388.62 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "FID3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 299.72 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "e55bd899-77ae-0872-120b-b4cabaed32cc")
+		(property "Reference" "H1"
+			(at 299.72 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 299.72 201.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 299.72 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 299.72 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 363.22 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "e984d84e-d5a4-b7a5-6638-8acc58a2be2d")
+		(property "Reference" "FID1"
+			(at 363.22 199.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 363.22 201.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 363.22 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 363.22 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 363.22 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(reference "FID1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 287.02 109.22)
+		(size 55.88 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "058ec4cf-ecc9-3a94-aa7c-4210231e3102")
+		(property "Sheetname" "Clock and card"
+			(at 287.02 108.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "storage.kicad_sch"
+			(at 287.02 160.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 287.02 116.84 180)
+			(uuid "d7cba631-36f6-8315-48bb-96272b91496d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 287.02 121.92 180)
+			(uuid "43848ebf-fecd-9fc1-ba54-c7a2ca7401fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RTC_INT" output
+			(at 287.02 127 180)
+			(uuid "7fb00184-27fd-4586-8875-43ed86c0eda1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_SCK" input
+			(at 287.02 137.16 180)
+			(uuid "e494035e-8ec7-1b1c-dca7-6162795f155d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO" output
+			(at 287.02 142.24 180)
+			(uuid "fc995e1b-7e90-375e-c0dd-732beb2fd203")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI" input
+			(at 287.02 147.32 180)
+			(uuid "1961cef4-a505-3471-e35a-30e83c2c62a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SD_CS" input
+			(at 287.02 152.4 180)
+			(uuid "0656fd23-00f7-0beb-4a4a-972ddc71fd88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 109.22)
+		(size 55.88 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "2eaa37cf-e150-3032-a364-269950af0e9c")
+		(property "Sheetname" "AFE pressure temperature"
+			(at 50.8 108.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "afe-pressure-temperature.kicad_sch"
+			(at 50.8 150.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ADC_PRESS" output
+			(at 106.68 116.84 0)
+			(uuid "04e256e8-4a16-d23d-016e-9c32b8892d7c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_EXC" output
+			(at 106.68 121.92 0)
+			(uuid "40252001-2ead-983d-49c0-c70aebb0e22b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_TEMP" output
+			(at 106.68 127 0)
+			(uuid "a54dd7d1-1095-e328-d25c-6f10eb2eb2ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_VREF" output
+			(at 106.68 132.08 0)
+			(uuid "23e7bfcb-353b-f601-97cc-887f8de8c198")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VREF" output
+			(at 106.68 142.24 0)
+			(uuid "ed6f0f0e-7d72-dbff-eb1f-08f5ab01f0cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 58.42)
+		(size 55.88 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "79148f4a-92f7-1988-8e1d-8645973d177b")
+		(property "Sheetname" "Power"
+			(at 50.8 57.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 50.8 92.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "AFE_EN" input
+			(at 106.68 66.04 0)
+			(uuid "e56c594a-ce4b-1b4d-ffc4-c73ffe6bb039")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SD_EN" input
+			(at 106.68 71.12 0)
+			(uuid "8a9293f7-91d1-1098-02ea-d254ea36d860")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBAT_SENSE_EN" input
+			(at 106.68 76.2 0)
+			(uuid "4cf3b5ae-ce27-c307-e131-37efcda659ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_VBAT" output
+			(at 106.68 81.28 0)
+			(uuid "46a6c7c3-ccc3-b669-795f-53d1cc622670")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 165.1 58.42)
+		(size 60.96 147.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "a7461e9e-c955-7677-e038-fe421848394a")
+		(property "Sheetname" "MCU"
+			(at 165.1 57.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 165.1 206.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "AFE_EN" output
+			(at 165.1 66.04 180)
+			(uuid "89d1adfd-0c2b-caef-91bb-89b93d3be347")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SD_EN" output
+			(at 165.1 71.12 180)
+			(uuid "aa7e64f8-c092-921f-2fbe-ba4148af681f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT_SENSE_EN" output
+			(at 165.1 76.2 180)
+			(uuid "a6d0c60f-f467-5834-ff9d-6873599c695f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_VBAT" input
+			(at 165.1 81.28 180)
+			(uuid "c67559b1-9d42-f146-2e2e-b17fdff735f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_PRESS" input
+			(at 165.1 116.84 180)
+			(uuid "aba05e5b-ae0c-a57a-7b30-d4ea790db134")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_EXC" input
+			(at 165.1 121.92 180)
+			(uuid "5f5f8ca2-6634-6b17-646d-5a255faf7272")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_TEMP" input
+			(at 165.1 127 180)
+			(uuid "204ddc46-6692-fe90-9b69-b5f470efa0b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_VREF" input
+			(at 165.1 132.08 180)
+			(uuid "21394d03-940f-ab7f-62be-67f69370735b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_TURB" input
+			(at 165.1 182.88 180)
+			(uuid "f46b144f-3258-02fd-1198-cb05f019f63e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ADC_DO" input
+			(at 165.1 187.96 180)
+			(uuid "cd4e6009-45e6-2400-5dca-e0cc9dbc27f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TURB_LED" output
+			(at 165.1 193.04 180)
+			(uuid "c11c00fc-fe48-826a-7a27-ecc5e9367e9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SCL" bidirectional
+			(at 226.06 116.84 0)
+			(uuid "ef0c1119-08df-ba47-0a11-0aacc62cccfd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "I2C_SDA" bidirectional
+			(at 226.06 121.92 0)
+			(uuid "255a5e2b-54b5-9c62-f231-7ac895ca40f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RTC_INT" input
+			(at 226.06 127 0)
+			(uuid "38ab23a2-e6c0-86b6-e39e-000a2ad74323")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_SCK" output
+			(at 226.06 137.16 0)
+			(uuid "fbe833be-a492-24eb-8a99-4322fccbbbb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_MISO" input
+			(at 226.06 142.24 0)
+			(uuid "ef002d33-70a9-acf0-2694-eb2ca48d8dc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SPI_MOSI" output
+			(at 226.06 147.32 0)
+			(uuid "a63d8083-d1f8-f891-4ba7-62563cedd51f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SD_CS" output
+			(at 226.06 152.4 0)
+			(uuid "b33c45f4-f99b-6c02-8409-bd2e7c5b8730")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 167.64)
+		(size 55.88 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "f0e38743-14c0-02a8-bca1-7e23ae4e8ecb")
+		(property "Sheetname" "AFE turbidity oxygen"
+			(at 50.8 166.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "afe-turbidity-oxygen.kicad_sch"
+			(at 50.8 206.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VREF" input
+			(at 106.68 175.26 0)
+			(uuid "de2ec45e-46e5-eeab-892a-591fdd0c048f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_TURB" output
+			(at 106.68 182.88 0)
+			(uuid "0ba64f23-63de-5212-11ef-0ee0fa129987")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADC_DO" output
+			(at 106.68 187.96 0)
+			(uuid "5ee632cd-35b4-5747-3358-e175ca3381b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TURB_LED" input
+			(at 106.68 193.04 0)
+			(uuid "b3f418e2-a0bf-1672-cf2e-5e4920fd0d0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project ""
+				(path "/7e704938-9468-9845-08cc-575b74d01dd3"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

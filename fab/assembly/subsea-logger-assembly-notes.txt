@@ -1,0 +1,99 @@
+SUBSEA-LOGGER ASSEMBLY NOTES
+============================
+
+Board        subsea-logger, revision A
+Data issue   1, 2026-12-22
+Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
+
+
+1. FILES
+
+  subsea-logger-bom.csv               bill of materials: 52 lines, 134 parts to fit.
+                                      Columns:
+                Reference, Qty, Value, Footprint, Manufacturer, MPN, Description.
+                                      Every line has a manufacturer part number.
+  subsea-logger-top-pos.csv           placement, top side: 134 rows
+  subsea-logger-bottom-pos.csv        placement, bottom side: 0 rows
+  subsea-logger-assembly-drawing.pdf  reference designators and these notes
+  subsea-logger-F_Paste.gtp           solder paste, top
+  subsea-logger-B_Paste.gbp           solder paste, bottom (empty, no parts there)
+  subsea-logger-Edge_Cuts.gm1         board outline
+  subsea-logger-assembly-notes.txt    this file
+
+  The fabrication archive (subsea-logger-fabrication.zip) holds the bare-board data.
+
+
+2. PLACEMENT DATA
+
+  Columns: Ref, Val, Package, PosX, PosY, Rot, Side. Millimetres and degrees.
+  Origin: the bottom left corner of the board,
+  the same as in the Gerber and drill files.
+  X runs to the right and Y upwards. Both files use the view from the top side: the X of
+  bottom-side parts is not mirrored.
+  Rotations are as KiCad reports them. Check the orientation of polarised parts against
+  the drawing and the legend.
+  The two files list the 134 parts of the BOM. The fiducials are not in the list. They are
+  at X, Y = 13.0, 51.5 (FID1), 89.0, 3.0 (FID2) and 13.0, 3.5 (FID3).
+
+
+3. WHAT IS FITTED
+
+  - Parts: 134 on the top, 0 on the bottom.
+  - Fiducials: FID1 to FID3 on the top, 1.0 mm copper in a 2.0 mm solder mask opening.
+  - Through-hole parts: terminals J1, J4 and J5 and pin header J2. Solder them after
+    reflow. The wire entries of J1, J4 and J5 face the nearest board edge.
+  - Not fitted: none.
+  - No part: test points TP1 to TP16, net tie NT1 (copper only), mounting holes H1 to H4.
+
+
+4. POLARITY AND ORIENTATION
+
+  - Pin 1 of U1 to U11: see the legend and the drawing.
+  - Cathode mark: D2 (zener, SOD-123), D3 (1N4148W, SOD-123).
+  - D4 to D13 (TPD1E05U06, SOD-523) are NOT symmetrical. Pin 1 is the I/O pin, pin 2 the
+    ground pin. D10 and D12 return to a guard or reference net instead of ground, so do
+    not copy the orientation of a neighbouring part. Follow the drawing for each one.
+  - D1 (SMAJ16CA) is bidirectional: no orientation.
+  - J2 pin 1 is VCC (3.3 V). J1 pin 1 is battery plus.
+  - U1 and U5 have an exposed pad that must be soldered.
+
+
+5. CARD SOCKET J3
+
+  - Molex 47219-2001, surface mount, hinged cover. Fit it without a card, cover closed.
+  - Keep flux, cleaning fluid and coating out of the contacts.
+  - After soldering, check that the cover opens and locks and that a card seats. The cover
+    swings upwards: keep the space above the socket free in the instrument.
+
+
+6. STENCIL
+
+  The paste files give the apertures. Apertures are drawn at pad size, divided
+  into windows on the exposed pads of U1 and U5. Suggested stencil: 0.12 mm.
+  The fiducials and test points have no paste.
+
+
+7. CLEANING AND COATING
+
+  This board measures currents of nanoamperes. Flux residue in the high-impedance area
+  makes the readings wrong, even if the residue is of a "no-clean" type.
+
+  High-impedance area: J5, D10, D12, R39, R40, C37, U9, R43, R44, R45, C41 and U10, and
+  the copper between them, including the guard copper.
+
+  - Wash the whole assembly after all soldering, the terminals and rework included. Then
+    rinse and dry it completely.
+  - Do not touch the high-impedance area with bare hands after washing.
+  - U6 (DS3231M) contains a MEMS resonator. Do not clean the board with ultrasound unless
+    the manufacturer of the part approves it.
+  - No conformal coating is applied under this order. The instrument builder coats the
+    board after the functional test, with J1 to J5 and the test points masked.
+
+
+8. FIRST POWER-UP
+
+  The design has not been built before. For the first board, without sensors or card:
+
+  - Supply 12 V at J1 from a source with the current limit set to 100 mA.
+  - Expect 3.21 to 3.40 V at TP2 (+3V3) and 2.88 to 3.12 V at TP3 (+3V0), against TP4 (GND).
+  - Without firmware the switched rails at TP5 (+3V3_AFE) and TP6 (+3V3_SD) stay near 0 V.

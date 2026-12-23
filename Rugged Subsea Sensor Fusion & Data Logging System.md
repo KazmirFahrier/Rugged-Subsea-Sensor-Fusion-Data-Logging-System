@@ -1,77 +1,184 @@
 # Rugged Subsea Sensor Fusion & Data Logging System
 
-## Overview
+A battery-powered data logger for long underwater deployments, as a KiCad 10 project named `subsea-logger`. It measures pressure, temperature, turbidity and dissolved oxygen, stamps the readings with a temperature-compensated clock and writes them to a microSD card. Between readings the sensors and the card are switched off.
 
-This project focuses on the design and implementation of a **Rugged, Ultra-Low-Power Subsea Sensor Fusion and Data Logging System**. Engineered for long-term environmental monitoring in harsh underwater conditions, the system integrates multiple sensor interfaces with a high-efficiency power management architecture to ensure autonomous operation for extended deployments.
+**Status: ready to fabricate, not yet built or tested.** Firmware is not part of this repository.
 
-The core of the system is an **STM32L432xx** microcontroller, selected for its superior power-to-performance ratio. The design emphasizes signal integrity, environmental robustness, and reliable data acquisition from sensitive analog sensors such as pressure, turbidity, and dissolved oxygen.
+## The board
 
----
+| | |
+|---|---|
+| Microcontroller | STM32L432KBU6 (Cortex-M4, UFQFPN32) |
+| Main supply | LMR33610ADDAR buck converter, 3.306 V, always on |
+| Clock supply | TPS71530 linear regulator, 3.0 V, always on, feeds only the clock |
+| Switched rails | 2 x TPS22917 load switch: analog front end, microSD card |
+| Clock | DS3231MZ+, 5 ppm, I2C |
+| Storage | microSD socket Molex 47219-2001, SPI |
+| Pressure | INA333 instrumentation amplifier, gain 51, for a resistive bridge |
+| Temperature | 10 kohm NTC against a 10.0 kohm 0.1 % resistor |
+| Turbidity | LED driver, and OPA333 transimpedance amplifier, 1 V/uA, for a photodiode |
+| Dissolved oxygen | OPA333 buffer with driven guard and 10 Mohm bias path, then OPA333 with gain 21 |
+| Input protection | Polymer fuse, SMAJ16CA, P-channel MOSFET against reversed battery; TPD1E05U06 and 100 ohm at the sensor terminals |
+| Battery | 4.5 V to 16 V at a screw terminal. No battery holder or charger on the board |
+| Debug | 5-pin SWD header |
+| PCB | 100 mm x 55 mm, 4 copper layers, 1.6 mm, ENIG |
+| Design size | 134 parts to fit, 52 BOM lines, 6 schematic sheets |
 
-## Key Features
+## Schematic, sheet by sheet
 
-### 1. Ultra-Low-Power Architecture
-*   **Microcontroller:** STM32L432KBUx (ARM Cortex-M4) optimized for battery longevity.
-*   **Power Gating:** Integrated load switches controlled via MCU GPIO to disable power to sensors and the microSD card during standby.
-*   **Always-On Timekeeping:** A dedicated low-dropout (LDO) regulator powers the Real-Time Clock (RTC) independently, ensuring continuous time-stamping with minimal current draw.
+| Sheet | File | Contents |
+|---|---|---|
+| 1 | `subsea-logger.kicad_sch` | Block diagram, supply rails, mounting holes and fiducials |
+| 2 | `power.kicad_sch` | Battery input and protection, buck converter, clock supply, two switched rails, battery monitor |
+| 3 | `mcu.kicad_sch` | Microcontroller, decoupling, SWD header, the tie between the two grounds |
+| 4 | `storage.kicad_sch` | DS3231M clock and microSD socket |
+| 5 | `afe-pressure-temperature.kicad_sch` | Sensor terminal J4, bridge excitation and amplifier, NTC, 0.424 V reference |
+| 6 | `afe-turbidity-oxygen.kicad_sch` | Sensor terminal J5, LED driver, photodiode amplifier, dissolved-oxygen buffer and gain stage |
 
-### 2. Advanced Analog Front-End (AFE)
-*   **Multi-Sensor Support:** 
-    *   **Pressure:** Precision instrumentation amplifier topology.
-    *   **Turbidity:** Transimpedance amplifier for photodiode signal conditioning.
-    *   **Dissolved Oxygen (DO):** Buffered high-impedance input with >=1MΩ bias path to prevent signal leakage.
-*   **Signal Integrity:** Each analog channel includes an RC filter (1kΩ/100nF) before the ADC input to minimize noise and aliasing.
+## Power
 
-### 3. System Robustness & Protection
-*   **Electrical Protection:** 
-    *   Reverse polarity protection using a PMOS-based circuit.
-    *   TVS diodes and series resistors (100Ω) on external sensor inputs for transient suppression.
-*   **Grounding Strategy:** Split analog (GNDA) and digital (GND) ground planes connected via a single net-tie to minimize digital noise coupling into sensitive measurements.
-*   **Environmental Resilience:** Design considerations for high-impedance signal protection in humid and submerged environments.
+```
+J1 -> F1 (fuse) -> D1 (surge) -> Q1 (reverse polarity) -> +BATT, 4.5 V to 16 V
++BATT -> U1 buck            -> +3V3      microcontroller, always on
++BATT -> D3, R5 -> U2 LDO   -> +3V0      clock U6 only, always on
++3V3  -> U3 load switch     -> +3V3_AFE  amplifiers and sensors   (AFE_EN, PA8)
++3V3  -> U4 load switch     -> +3V3_SD   microSD card             (SD_EN, PA11)
++3V3  -> FB1                -> VDDA      ADC supply and reference
+```
 
-### 4. Storage & Connectivity
-*   **Data Logging:** SPI-based microSD card interface for non-volatile data storage.
-*   **Communication:** I2C interface for high-precision timekeeping via the DS3231M RTC.
-*   **Debug/Programming:** Standard 5-pin SWD interface (SWDIO, SWCLK, NRST, VCC, GND).
+Both enable lines have pull-down resistors, so both switched rails are off during reset.
 
----
+| Mode | On | Typical battery current at 12 V, 25 C |
+|---|---|---|
+| Standby | Buck converter, clock, microcontroller in Stop 2 | about 41 uA, calculated |
+| Measuring | Plus the analog front end. A 350 ohm bridge takes 7.3 mA and the turbidity LED 9.7 mA from the 3.3 V rail while they are on | Depends on the duty cycle |
+| Logging | Plus the card | Depends on the card |
 
-## Technical Specifications
+With one reading every 10 minutes the calculated average is about 73 uA at 12 V, or 12 mAh per week. The assumptions behind this, and other cases, are in [docs/design-notes.md](docs/design-notes.md). These figures are calculated, not measured.
 
-| Component | Specification |
-| :--- | :--- |
-| **Microcontroller** | STM32L432KBUx (Ultra-low-power ARM Cortex-M4) |
-| **Real-Time Clock** | DS3231M (I2C interface, ±5ppm accuracy) |
-| **Amplifiers** | INA333 (Instrumentation), OPA333 (Zero-drift Op-Amp) |
-| **Power Supply** | 3.3V Rail via DC-DC Regulator (100kΩ/47kΩ divider) |
-| **Input Protection** | TVS Diodes + PMOS Reverse Polarity Protection |
-| **Data Interface** | SPI (microSD), I2C (RTC), SWD (Debug) |
+## Sensor interfaces
 
----
+| Terminal | Function | Range at the terminal |
+|---|---|---|
+| J4.1 to J4.4 | Pressure bridge: EXC+, SIG+, SIG-, EXC- | -7 mV to +48 mV with a 350 ohm bridge, -7 mV to +55 mV from about 1 kohm |
+| J4.5, J4.6 | NTC thermistor, 10 kohm at 25 C | Ratiometric: V/VDDA = R / (R + 10.0 kohm) |
+| J5.1, J5.2 | Turbidity LED: anode, cathode | 9.7 mA at a forward voltage of 1.35 V, switched by PB1 |
+| J5.4 | Photodiode cathode. Anode and screen go to the guard pins J5.3 and J5.5 | 0 to 2.8 uA |
+| J5.6, J5.7 | Dissolved-oxygen electrode: DO+, DO- | -17 mV to +134 mV |
+| J5.8 | Cable screens | |
+| J1.1, J1.2 | Battery +, battery - | 4.5 V to 16 V, measured through a switched divider with a full scale of 18.8 V |
 
-## Repository Structure
+The oxygen input suits a sensor that produces a voltage of its own, such as a galvanic probe with its load resistor. It gives no polarising voltage for a polarographic (Clark) cell.
 
-The following documents and resources are included in this project:
+With no bridge connected, the inputs of U7 have no DC path and the pressure reading is undefined.
 
-*   **`README.md`**: Project overview and documentation.
-*   **`Design a schematic for a rugged.pdf`**: Detailed project requirements and design goals.
-*   **`DS3231M.pdf`**: Datasheet for the high-accuracy I2C RTC.
-*   **`stm32l432kc.pdf`**: Datasheet for the STM32L4 microcontroller.
-*   **`ina333.pdf`** & **`opa333.pdf`**: Datasheets for precision analog components.
-*   **`cn0398.pdf`**: Reference circuit note for pH/ORP/DO measurement.
-*   **`Reference_Block.png`**: System block diagram.
-*   **`rubric-items.csv`**: Design validation and evaluation criteria.
+## What "rugged" means here
 
----
+Provided on the board:
 
-## Design Compliance
+- **Battery input.** 0.5 A polymer fuse, 16 V bidirectional surge suppressor, and a P-channel MOSFET that blocks a reversed battery.
+- **Sensor pins.** A TPD1E05U06 protection diode on every signal, excitation and LED pin and 100 ohm in series. The bridge excitation and the LED pins are limited to 33 mA into a short circuit.
+- **Leakage.** The photodiode, its cable screen and its guard copper are all at the reference voltage, so moisture between them sees no voltage. The buffer U10 drives guard copper around the oxygen input at the input's own potential. The protection diodes of these two inputs return to the guard or to the electrode reference, not to ground, so their leakage has almost no voltage to drive it.
+- **Noise.** The analog front end has its own ground, GNDA, joined to GND at the single net tie NT1. Every ADC input has a 1 kohm / 100 nF filter. The buck converter sits at the battery end of the board, the sensor terminals at the other end.
+- **Rails that can be switched off**, so that no sensor or card is powered while the logger sleeps.
 
-The schematic has been developed to meet rigorous engineering standards, ensuring:
-*   Proper decoupling (0.1uF per VDD + 1uF bulk) for the MCU.
-*   4.7kΩ pull-ups on I2C lines and 10kΩ on SPI Chip Select.
-*   Zero electrical connectivity errors (ERC verified).
+Assumed, and to be provided by whoever builds the instrument:
 
----
+- A **dry pressure housing** with cable penetrators. The board itself is not waterproof.
+- **Conformal coating** after cleaning, with the terminals, the SWD header, the card socket and the test points masked. Guards reduce the effect of leakage, but do not replace a clean board.
+- Strain relief for the sensor cables.
+
+Not provided: galvanic isolation of the sensors, protection against lightning or long exposed cables, a backup cell for the clock, a leak detector, redundancy. No pressure, vibration, salt-fog, ESD or EMC test has been made.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `subsea-logger.kicad_pro` | Project settings: board minimums, net classes, severities |
+| `subsea-logger.kicad_sch` | Root schematic. The other five `*.kicad_sch` files are its sub-sheets |
+| `subsea-logger.kicad_pcb` | The board |
+| `docs/design-notes.md` | Requirements with the evidence for each, calculations, power budget |
+| `fab/` | Fabrication and assembly data: two archives, their contents unpacked, and a [description](fab/README.md) |
+| `Design a schematic for a rugged.pdf` | The one-page specification the design answers |
+| `Rugged Subsea Sensor Fusion & Data Logging System.md` | The same text as this README, under the project's full name |
+| `Reference_Block.png` | Figure 1 of Analog Devices CN-0398, a reference circuit. It is not the block diagram of this board, which is on sheet 1 |
+| `cn0398.pdf` | Analog Devices circuit note CN-0398, soil moisture and pH measurement |
+| `stm32l432kc.pdf`, `DS3231M.pdf`, `ina333.pdf`, `opa333.pdf` | Datasheets |
+
+## Opening the project
+
+Open `subsea-logger.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files, so no extra library is needed.
+
+## Fabrication status
+
+Upload [`fab/subsea-logger-fabrication.zip`](fab/subsea-logger-fabrication.zip) to the fabricator and, for assembly, [`fab/subsea-logger-assembly.zip`](fab/subsea-logger-assembly.zip). [fab/README.md](fab/README.md) lists the options for the order form.
+
+The board needs a standard 4-layer process with 1 oz outer copper: 0.20 mm tracks, 0.15 mm gaps, 0.30 mm via holes in 0.50 mm pads or larger. The part outlines on the legend are 0.12 mm lines, finer than some fabricators print; the fabrication notes allow them to be widened.
+
+The checks were run with KiCad 10.0.6 on 2026-12-22, with the zones refilled.
+
+| Check | Result |
+|---|---|
+| ERC | 0 errors, 0 warnings |
+| DRC | 0 errors, 0 unconnected items, 1 warning, explained below |
+| Board against schematic | 0 differences |
+| Nets rebuilt from Gerber and drill files against the IPC-D-356 netlist | 711 test points on 100 nets, no net split, no two nets joined except GND and GNDA at the net tie |
+| Checks a fabricator runs on incoming data | No finding: no gap under 0.13 mm, no copper under 0.16 mm, no mask opening that exposes two nets |
+| Plot variants | The plot without aperture macros gives the same image, the X2 plot the same drawing commands, on all 11 layers |
+
+The one DRC warning is `footprint_type_mismatch` on U1: the library footprint is a surface-mount part whose exposed pad contains plated vias, and KiCad would rather see it marked as through-hole. All its solder joints are surface mount, so the type is right.
+
+### What was verified and what was not
+
+Verified:
+
+- The exported netlist equals a pin list written by hand, independently of the drawing.
+- A second, independent review checked the pin numbers of all integrated circuits and transistors, the microcontroller pin functions and the application circuits against the datasheets. It found no wrong connection, value or footprint.
+- An independent layout review checked the guards, the converter loop, the grounds and the protection parts. It found the guard copper open at the two amplifiers and ground 0.2 mm beside the input nodes; this was corrected, and the distance measured again (0.6 mm or more on layer 1).
+
+Not verified:
+
+- **No board has been built.** Every electrical figure here is calculated from datasheet values.
+- The microSD socket J3 and the screw terminals J1, J4 and J5 use the KiCad library footprints made for these part numbers. They were not compared with the Molex and Phoenix Contact drawings, which could not be downloaded.
+- The surge suppressor data come from a distributor's parameter table.
+- Not every resistor, capacitor and small semiconductor was looked up for availability.
+
+## Design decisions and assumptions
+
+- **3.3 V divider.** The earlier description asks for a 100 kohm / 47 kohm divider. That gives 3.3 V only with a 1.055 V reference. The chosen converter has a 1.000 V reference, so R4 (560 kohm) sits in parallel with the 47 kohm and sets 3.306 V. Without R4 the output would be 3.128 V.
+- **Microcontroller decoupling.** 100 nF at each VDD pin and 4.7 uF bulk, as the ST datasheet asks. The 1 uF of the earlier description is on VDDA.
+- **The clock runs from its battery pin**, with VCC grounded. It then takes 2 uA typical instead of up to 130 uA.
+- **No backup cell.** Time is lost when the battery is changed. Set the clock after every battery change.
+- **Temperature channel, LED driver and measurement of battery, excitation and reference voltage** were added. The specification names temperature; the earlier description has no circuit for it.
+- **Reverse-polarity FET.** The zener D2 limits the gate voltage of Q1. Its tolerance starts at 13.8 V, so near a 16 V battery it can draw up to about 22 uA through R1.
+- **Board size** is an assumption, since the specification gives none. The width of 55 mm is what the two sensor terminals and the corner mounting holes need. The sensor terminals are at one short end, the battery terminal at the other.
+- **Card access.** The cover of the card socket J3 swings upwards. The housing must leave space above it.
+- **Mounting holes** are not plated and have no copper within 3.3 mm of their centre on the outer layers, so that metal standoffs do not connect the circuit to the housing.
+- **Temperature range.** The microcontroller is the -40 to 85 C grade and the clock is specified from -45 to 85 C. The range of the memory card and of the battery is up to the user.
+
+## Notes for the firmware
+
+- **Clock alarm.** To wake the microcontroller by alarm, set BBSQW = 1 and INTCN = 1, and A1IE or A2IE = 1, in the DS3231M control register (0Eh). BBSQW is 0 at first power-up, and because the clock runs from its battery pin, the interrupt output then stays high impedance and the alarm never arrives. Clear the alarm flag after waking: while the output is low, R17 draws 3 uA.
+- **Clock start.** After first power-up the oscillator starts only with the first valid I2C address write.
+- **Battery reading.** Set VBAT_SENSE_EN (PA2), wait 40 ms, sample PA1, clear PA2. VBAT = 5.68 x V(PA1).
+- **Analog front end.** Set AFE_EN (PA8), wait at least 20 ms for the rail and the reference filters, then sample. Allow more if the sensor needs it. Clear AFE_EN afterwards.
+- **Turbidity.** Sample with TURB_LED (PB1) off and on and subtract, to remove ambient light.
+- **microSD on.** Configure SD_CS (PA15), SCK (PB3) and MOSI (PB5) before setting SD_EN (PA11). MOSI has no pull-up. Wait at least 10 ms for the rail before the first command.
+- **microSD off.** Finish the write, drive CS, MOSI and SCK low, then clear SD_EN. Otherwise the card is fed through its signal pins.
+- **Zero levels.** The three amplifiers rest at VREF (0.424 V). Sample VREF (PA6) and the bridge excitation (PA4) with each reading.
+
+| Pin | Function | Pin | Function |
+|---|---|---|---|
+| PA0 | Clock interrupt, wake-up | PA8 | AFE_EN |
+| PA1 | Battery voltage | PA9, PA10 | I2C SCL, SDA |
+| PA2 | VBAT_SENSE_EN | PA11 | SD_EN |
+| PA3 | Pressure | PA13, PA14 | SWDIO, SWCLK |
+| PA4 | Bridge excitation | PA15 | SD_CS |
+| PA5 | Temperature | PB0 | Dissolved oxygen |
+| PA6 | Reference | PB1 | Turbidity LED |
+| PA7 | Turbidity | PB3, PB4, PB5 | SPI SCK, MISO, MOSI |
+
+PA12, PB6, PB7, PC14 and PC15 are not connected.
 
 ## License
 

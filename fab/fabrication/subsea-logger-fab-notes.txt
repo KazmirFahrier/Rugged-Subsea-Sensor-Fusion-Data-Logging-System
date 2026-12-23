@@ -1,0 +1,136 @@
+SUBSEA-LOGGER FABRICATION NOTES
+===============================
+
+Board        subsea-logger, revision A
+Data issue   1, 2026-12-22
+Project      https://github.com/KazmirFahrier/Rugged-Subsea-Sensor-Fusion-Data-Logging-System
+
+This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
+Sections 5 and 6 answer the questions this board usually raises, so that no query
+should be needed.
+
+
+1. REQUIREMENTS
+
+  Outline               100 x 55 mm, corner radius 2.0 mm, routed
+  Copper layers         4
+  Finished thickness    1.6 mm +/- 10 %
+  Base material         FR-4, Tg 150 C or higher
+  Finished copper       35 um (1 oz) outer, 15 um (0.5 oz) inner
+  Smallest track / gap  0.20 mm / 0.15 mm
+  Smallest hole         0.3 mm, in a 0.5 mm pad
+  Vias                  through vias only, tented on both sides
+  Surface finish        ENIG
+  Solder mask           green, both sides
+  Legend                white, both sides
+  Impedance             not controlled
+  Electrical test       100 %, netlist subsea-logger.d356 supplied
+  Cleanliness           Deliver clean and dry. The board has high-impedance sensor inputs:
+                        ionic residue under or on the solder mask causes errors.
+  Workmanship           IPC-A-600 class 2
+  Panel                 Deliver single boards. If you panelise, use routed
+                        tabs. No copper is closer than 0.5 mm to the board edge.
+
+
+2. FILES
+
+  Layer  File
+  1      subsea-logger-F_Cu.gtl           copper, top: signals, ground, power
+  2      subsea-logger-In1_Cu.g1          copper: ground: GND, GNDA
+  3      subsea-logger-In2_Cu.g2          copper: power: +3V3, +3V3_AFE
+  4      subsea-logger-B_Cu.gbl           copper, bottom: ground, signals
+         subsea-logger-F_Mask.gts         solder mask openings, top
+         subsea-logger-B_Mask.gbs         solder mask openings, bottom
+         subsea-logger-F_Silkscreen.gto   legend, top
+         subsea-logger-B_Silkscreen.gbo   legend, bottom
+         subsea-logger-F_Paste.gtp        solder paste, top (for the stencil only)
+         subsea-logger-B_Paste.gbp        solder paste, bottom - empty, nothing on this layer
+         subsea-logger-Edge_Cuts.gm1      board outline; the centre of the line is the board
+                                          edge
+         subsea-logger-PTH.drl            plated holes
+         subsea-logger-NPTH.drl           non-plated holes
+         subsea-logger-drill-report.txt   hole counts by size
+         subsea-logger.d356               IPC-D-356 netlist
+         subsea-logger-job.gbrjob         Gerber job file: layer list and stackup, machine
+                                          readable
+         subsea-logger-fab-drawing.pdf    these notes and the drill maps
+         subsea-logger-fab-notes.txt      this file
+
+  Mind the extensions of the inner layers: .g1 is layer 2 and .g2 is layer 3.
+
+  Gerber files: RS-274X, millimetres, 4.6 format. Copper, legend and paste are positive;
+  the mask files show the openings. File attributes are written as comments (G04), so
+  the files contain no X2 commands.
+  Drill files: Excellon, millimetres, decimal point, absolute coordinates. Slots, if any,
+  are G85 commands. Sizes are finished sizes.
+  All files share one origin, the bottom left corner of the board.
+  X runs to the right and Y upwards. The board lies between X 0 and 100
+  and between Y 0 and 55.
+  The Gerber and drill files are the master. If the netlist, the job file or the drawing
+  disagrees with them, please ask.
+
+
+3. STACKUP
+
+  Layer 1   35 um copper   signals, ground areas, power areas
+            0.21 mm prepreg
+  Layer 2   15 um copper   ground plane, split into GND and GNDA
+            1.065 mm core
+  Layer 3   15 um copper   power plane, split into +3V3 and +3V3_AFE
+            0.21 mm prepreg
+  Layer 4   35 um copper   ground areas, signals
+
+  Your standard stackup for this thickness may be used. The dielectrics are free.
+
+
+4. HOLES
+
+  Plated, file subsea-logger-PTH.drl:
+
+    0.30 mm      309   301 vias, pads of U1
+    1.00 mm        5   pads of J2
+    1.10 mm       14   pads of J4, J5
+    1.20 mm        2   pads of J1
+
+  Non-plated, file subsea-logger-NPTH.drl:
+
+    3.20 mm        4   pads of H1 to H4
+
+  Slots, centre line from - to, in mm:
+
+    none
+
+  Copper is at least 0.59 mm from the wall of every non-plated hole.
+  The non-plated holes may be drilled after plating.
+  Your standard tolerances for holes and outline are accepted. There are no press-fit
+  holes.
+
+
+5. FEATURES AT THE LIMIT OF THE PROCESS
+
+  None beyond a standard 4-layer process. The closest: the pads of U7 are 0.15 mm apart, and
+  the four vias in the pad of U5 have a 0.50 mm pad on a 0.30 mm hole. All other vias have
+  a 0.60 mm pad.
+  Legend: text has 0.15 mm lines, the part outlines have 0.12 mm lines. You may widen the
+  outlines to your minimum.
+
+
+6. ANSWERS TO THE USUAL QUESTIONS
+
+  - Drill size of the 0.3 mm via holes: your choice, up to 0.05 mm larger.
+  - Unused inner-layer pads of vias may be removed.
+  - Solder mask openings are drawn at the size of the pads. Enlarge them for your
+    registration, as long as tracks next to pads stay covered. The narrowest gap between
+    pads is 0.15 mm (U7, 0.65 mm pitch); the mask web there may be removed if it falls
+    below your minimum.
+  - Do not open the solder mask over vias. The guard copper is covered by solder mask too.
+  - The guards are separate copper areas around the photodiode input and the
+    dissolved-oxygen input, near the sensor terminals. They are intended.
+  - The ground copper is split into two nets, GND and GNDA. They meet only at the net tie
+    NT1. The joint there is intended; do not remove it, and do not bridge the gap elsewhere.
+  - The legend is already clipped at the solder mask openings.
+  - Do not add teardrops. Do not add copper thieving inside the board outline.
+  - Your date code, UL mark and logo may go on the bottom legend, clear of the
+    pads, or be left out. Nothing may be added in copper.
+  - There is no edge plating, castellated hole, gold finger, countersink, back-drilling
+    or peelable mask.
